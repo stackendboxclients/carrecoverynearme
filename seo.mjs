@@ -74,6 +74,9 @@ export function enrichPages(pages, business, services) {
 }
 
 export function seoHead(path, title, description, business, services) {
+  const verification = path === '/' && business.googleSiteVerification
+    ? `<meta name="google-site-verification" content="${escapeHtml(business.googleSiteVerification)}">`
+    : '';
   const url = business.domain + path;
   const orgId = business.domain + '/#organization';
   const nodes = [
@@ -91,5 +94,5 @@ export function seoHead(path, title, description, business, services) {
   const service = services.find(s => path === `/services/${s[0]}/`);
   if (service) nodes.push({'@type':'Service','@id':url+'#service',name:service[1]+' in Dubai',serviceType:service[1],url,description,provider:{'@id':orgId},areaServed:{'@type':'City',name:'Dubai'}});
   const graph = JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c');
-  return `<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/hero-orange-recovery-1280.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
+  return `${verification}<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/hero-orange-recovery-1280.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
 }
