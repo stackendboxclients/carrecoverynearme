@@ -51,6 +51,16 @@
   ],
   "redirects": [
     {
+      "source": "/services/vehicle-recovery/",
+      "destination": "/services/car-towing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/car-recovery/",
+      "destination": "/services/emergency-recovery/",
+      "permanent": true
+    },
+    {
       "source": "/services/breakdown-recovery",
       "destination": "/services/emergency-recovery/",
       "permanent": true
@@ -67,6 +77,26 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/services/fuel-delivery/",
+      "destination": "/api/removed-service"
+    },
+    {
+      "source": "/services/tyre-assistance/",
+      "destination": "/api/removed-service"
+    },
+    {
+      "source": "/services/battery-assistance/",
+      "destination": "/api/removed-service"
+    },
+    {
+      "source": "/services/truck-recovery/",
+      "destination": "/api/removed-service"
+    },
+    {
+      "source": "/services/passing-assistance/",
+      "destination": "/api/removed-service"
+    },
     {
       "source": "/services/fuel-delivery/:path*",
       "destination": "/api/removed-service"
