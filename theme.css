@@ -443,3 +443,12 @@ body.has-recovery-wallpaper > footer.wrap { padding-bottom: calc(80px + env(safe
 
 /* Match the developer credit to the surrounding footer panels. */
 body.has-recovery-wallpaper footer .developer-credit { isolation: isolate; overflow: hidden; max-width: 100%; border: 1px solid #70604c; border-radius: 20px; background: repeating-linear-gradient(135deg,#ffffff04 0 2px,#0003 2px 4px),#101214; box-shadow: 0 4px 16px #0005; }
+
+/* Explicit service coverage and inter-emirate transport. */
+body.has-site-video #main .coverage-section{max-width:1120px;margin:24px auto;padding:32px;background:#101820;border:1px solid #54616c;border-radius:8px;color:#ffd66b}
+body.has-site-video #main .coverage-section h2{color:#fff!important}
+body.has-site-video #main .coverage-section p,body.has-site-video #main .coverage-section li{color:#ffd66b!important}
+body.has-site-video #main .coverage-section a{color:#ffe391}
+.coverage-areas,.coverage-destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;padding-left:22px}
+@media(max-width:700px){body.has-site-video #main .coverage-section{margin:18px 16px;padding:24px 18px}.coverage-areas,.coverage-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}}
+@media(max-width:380px){.coverage-areas,.coverage-destinations{grid-template-columns:1fr}}
