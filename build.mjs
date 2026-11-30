@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { build, transform } from 'esbuild';
 
 import { buildRecoveryHero } from './recovery-hero-build.mjs';
+import { buildCoverageMap } from './coverage-map-build.mjs';
 import { recoveryKinetic } from './recovery-kinetic.mjs';
 import { recoveryFeedback } from './recovery-feedback.mjs';
 import { recoveryStories } from './recovery-stories.mjs';
@@ -322,6 +323,7 @@ for (const width of [640, 1280]) {
 await cp('stackendbox-mark.webp', 'dist/assets/stackendbox-mark.webp');
 await cp('header-dubai-skyline.webp', 'dist/assets/header-dubai-skyline.webp');
 await cp('dubai-recovery-map.webp', 'dist/assets/dubai-recovery-map.webp');
+await buildCoverageMap();
 await cp('map-orange-white-box-hypercar.webp', 'dist/assets/map-orange-white-box-hypercar.webp');
 await cp('map-orange-box-recovery.webp', 'dist/assets/map-orange-box-recovery.webp');
 for (const file of ['truck-blue-porsche.webp', 'truck-black-lamborghini.webp', 'truck-black-ferrari.webp']) {

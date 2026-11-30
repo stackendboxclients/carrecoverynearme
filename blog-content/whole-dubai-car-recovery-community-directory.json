@@ -85,7 +85,8 @@
       "paragraphs": [
         "The directory below contains every community record in the published snapshot used for this guide, grouped by its recorded sector and identified by its community number. It includes central, coastal, industrial, outer and Hatta-area community records. Names follow that snapshot's English display form, so spelling can differ from the name you normally see on a map.",
         "Source: Dubai Municipality GIS community layer Community_20260815 via the Dubai Data platform, retrieved 25 August 2026, using the published Trivos Labs reference copy. The current official portal could not be independently refreshed for this guide. This is a dated community directory, not an exhaustive inventory of every street, building or newly named development. A location appearing here is not a guarantee of access or a 15-minute arrival.",
-        "The community names and numbers are reproduced from the reference copy without changing the records. Display grouping is provided for this guide. The source data is made available under the Dubai Data Open Data Licence, as described by its distributor. No government endorsement or affiliation is claimed."
+        "The community names and numbers are reproduced from the reference copy without changing the records. Display grouping is provided for this guide. The source data is made available under the Dubai Data Open Data Licence, as described by its distributor. No government endorsement or affiliation is claimed.",
+        "The interactive map uses the Dubai emirate outline supplied by GISGP from Natural Earth, including the separate Hatta polygon. It is a generalised overview boundary and may differ from detailed community geometry or newer coastal developments. The 224-community directory remains the location reference rather than excluding a community solely because an approximate point falls outside that small-scale outline. The five red pins are approximate named-area references, including Downtown Dubai near Burj Khalifa, not depot addresses or live recovery-truck positions."
       ],
       "groups": [
         {
@@ -420,6 +421,10 @@
     [
       "Dubai Municipality, desert and mountain protected areas",
       "https://www.dm.gov.ae/Dubai-protected-areas/"
+    ],
+    [
+      "Dubai emirate boundary, GISGP / Natural Earth generalised outline",
+      "https://gisgp.com/boundaries/united-arab-emirates/emirate-of-dubai"
     ]
   ]
 }
