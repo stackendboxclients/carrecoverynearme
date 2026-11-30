@@ -197,7 +197,6 @@ function capabilityMotion(panel, listen) {
   let transition;
 
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'power2.out', immediateRender: false } })
-    .fromTo(pick('.cap-count span'), { yPercent: 82, opacity: .22 }, { yPercent: 0, opacity: 1, duration: .4 }, .08)
     .fromTo(pick('.cap-key .cap-icon'), { y: 3, opacity: .38 }, { y: 0, opacity: 1, stagger: .035, duration: .28 }, .22)
     .fromTo(pick('.cap-preview-stage'), { opacity: .45 }, { opacity: 1, duration: .42 }, .55);
   const ambient = gsap.timeline({ paused: true, repeat: -1, yoyo: true })
