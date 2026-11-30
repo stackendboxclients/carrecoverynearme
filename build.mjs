@@ -110,7 +110,7 @@ const enquiryIcons = {
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
 };
 const enquiryIcon = (name) => `<svg class="enquiry-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${enquiryIcons[name]}</svg>`;
-const mainNav = `<a href="/services/">Services</a><a href="/areas/">Areas</a><a href="/car-recovery-price-dubai/">Pricing</a><a href="/#faq">FAQs</a><a href="/about/">About</a><a href="/contact/">Contact</a>${emailNav}`;
+const mainNav = `<a href="/#homepage">Homepage</a><a href="/services/">Services</a><a href="/areas/">Areas</a><a href="/car-recovery-price-dubai/">Pricing</a><a href="/#faq">FAQs</a><a href="/about/">About</a><a href="/contact/">Contact</a>${emailNav}`;
 const directContact = [
   callHref && `<a class="contact-cta contact-cta--call" href="${callHref}">${enquiryIcon('phone')} Call now</a>`,
   whatsappHref && `<a class="contact-cta contact-cta--whatsapp" href="${whatsappHref}">${enquiryIcon('whatsapp')} WhatsApp</a>`,

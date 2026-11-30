@@ -72,7 +72,7 @@ function Wheel({ x, y, radius }: { x: number; y: number; radius: number }) {
 
 export function RecoveryHero({ bookingHref, callHref, whatsappHref }: { bookingHref: string; callHref: string; whatsappHref: string }) {
   return (
-    <section className="recovery-hero" data-playing="false" aria-labelledby="recovery-title">
+    <section id="homepage" className="recovery-hero" data-playing="false" aria-labelledby="recovery-title">
       <div className="hero-shell">
         <div className="hero-copy hero-ad">
           <div className="hero-ad-intro">
