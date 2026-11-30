@@ -51,7 +51,7 @@ export function seoHead(path, title, description, business, services, articleDat
   if (service) nodes.push({'@type':'Service','@id':url+'#service',name:service[1]+' in Dubai',serviceType:service[1],url,description,provider:{'@id':orgId},areaServed:{'@type':'City',name:'Dubai'}});
   if (articleData) Object.assign(nodes[2], {
     inLanguage: ['en', 'ar'], author: {'@id': orgId},
-    datePublished: '2026-11-30', dateModified: '2026-11-30',
+    dateModified: '2026-11-30',
     image: business.domain + '/assets/blog/' + articleData.image + '.webp'
   });
   const graph = JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c');
