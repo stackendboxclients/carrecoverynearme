@@ -452,3 +452,6 @@ body.has-site-video #main .coverage-section a{color:#ffe391}
 .coverage-areas,.coverage-destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;padding-left:22px}
 @media(max-width:700px){body.has-site-video #main .coverage-section{margin:18px 16px;padding:24px 18px}.coverage-areas,.coverage-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}}
 @media(max-width:380px){.coverage-areas,.coverage-destinations{grid-template-columns:1fr}}
+
+.emirate-map{margin:28px 0;min-width:0}.emirate-map iframe{margin:18px 0}.coverage-directory{margin:24px 0;padding:18px;border:1px solid #54616c;border-radius:6px}.coverage-directory summary{cursor:pointer;color:#fff;font-weight:700}.coverage-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.coverage-directory-grid ul{padding-left:20px}.coverage-directory-grid li{overflow-wrap:anywhere}@media(max-width:800px){.coverage-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.coverage-directory-grid{grid-template-columns:1fr}.emirate-map iframe{height:420px}}
+body.has-site-video #main .coverage-section h3,body.has-site-video #main .coverage-section summary{color:#fff!important;text-shadow:none}

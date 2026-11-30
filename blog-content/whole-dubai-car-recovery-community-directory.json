@@ -11,6 +11,7 @@
     {
       "heading": "Dubai-wide recovery with an arrival estimate for your exact pin",
       "paragraphs": [
+        "Our service area is the whole Emirate of Dubai, including busy city districts, quieter communities, rural and desert areas, outer industrial areas, Hatta and pickup points within Dubai near its boundaries. The area name or distance from central Dubai does not by itself exclude a recovery enquiry. Send the exact vehicle map pin so we can confirm the practical collection arrangement, permitted access and available suitable equipment.",
         "A request for car recovery near me in Dubai should identify the car, not merely the caller's current location. Send the vehicle's map pin, the road direction or building entrance, and a reachable collection contact. If the car is inside a development, give the cluster, gate or parking level. These details allow us to discuss a practical approach instead of sending a truck towards a broad district name.",
         "Our tow trucks are positioned at different points around Dubai so the team can coordinate available recovery support. That arrangement supports our 15-minute Dubai response target. It does not establish a fixed arrival time for every point in the emirate. Traffic, the nearest suitable available truck, controlled premises, basement access and off-road conditions can change the estimate. For Hatta and other remote or restricted locations, confirm attendance, equipment and timing explicitly before relying on a collection.",
         "Coverage means we can discuss a pickup in the area. It does not mean a truck is permanently stationed in every listed community or that every property allows recovery access. Tell us the exact situation and ask the team to confirm what can be arranged. The arrival estimate concerns reaching the pickup, while loading and onward delivery are separate stages."
@@ -415,6 +416,10 @@
     [
       "Source data licence and attribution",
       "https://github.com/trivoslabs/dubai-communities/blob/main/data/LICENSE-DATA.md"
+    ],
+    [
+      "Dubai Municipality, desert and mountain protected areas",
+      "https://www.dm.gov.ae/Dubai-protected-areas/"
     ]
   ]
 }
