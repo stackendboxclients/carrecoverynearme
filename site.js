@@ -125,11 +125,10 @@ if (form) {
 const serviceDeck = document.querySelector('.showcase-grid');
 if (serviceDeck) {
   const cards = [...serviceDeck.querySelectorAll('.showcase-card')];
-  let current = 0, timer = 0, detailTimer = 0, visible = false, pointer = null, suppressClick = false, paused = false;
+  let current = 0, timer = 0, resumeAt = 0, visible = false, pointer = null, suppressClick = false, paused = false;
   let wheelDistance = 0, wheelTimer = 0;
   const wrap = n => (n + cards.length) % cards.length;
   function closeDetails() {
-    clearTimeout(detailTimer);
     cards.forEach(card => { card.removeAttribute('data-expanded'); card.querySelector('.showcase-detail').hidden = true; card.querySelector('button').setAttribute('aria-expanded', 'false'); });
   }
   function paint() {
@@ -147,24 +146,33 @@ if (serviceDeck) {
     });
     serviceDeck.dataset.current = String(current);
   }
-  function schedule(delay = 1000) {
+  function schedule(delay = 2500) {
     clearTimeout(timer);
-    if (visible && !document.hidden && !reducedMotion.matches && !pointer && !paused && !serviceDeck.querySelector('[data-expanded]')) timer = setTimeout(() => move(1), delay);
+    if (visible && !document.hidden && !reducedMotion.matches && !pointer && !paused) {
+      const remaining = Math.max(0, resumeAt - Date.now());
+      timer = setTimeout(() => move(1), remaining || delay);
+    }
+  }
+  function pauseAfterInteraction() {
+    resumeAt = Date.now() + 5000;
+    schedule();
   }
   function resetDrag() {
     pointer = null;
     serviceDeck.removeAttribute('data-dragging');
     serviceDeck.style.setProperty('--drag-x','0px');
   }
-  function move(direction) {
+  function move(direction, manual = false) {
     if(cards[current].contains(document.activeElement))serviceDeck.focus({preventScroll:true});
-    closeDetails(); current = wrap(current + direction); paint(); schedule();
+    closeDetails(); current = wrap(current + direction); paint();
+    if (manual) pauseAfterInteraction(); else schedule();
   }
   serviceDeck.dataset.deck = 'true'; paint();
-  document.querySelector('[data-service-prev]').addEventListener('click', () => move(-1));
-  document.querySelector('[data-service-next]').addEventListener('click', () => move(1));
+  document.querySelector('[data-service-prev]').addEventListener('click', () => move(-1, true));
+  document.querySelector('[data-service-next]').addEventListener('click', () => move(1, true));
   serviceDeck.addEventListener('click', event => {
     if (suppressClick) { suppressClick = false; event.preventDefault(); return; }
+    pauseAfterInteraction();
     if (event.target.closest('.showcase-close')) { closeDetails(); schedule(); return; }
     const button = event.target.closest('.showcase-open');
     if (!button) return;
@@ -173,23 +181,23 @@ if (serviceDeck) {
     clearTimeout(timer); closeDetails();
     if (expanded) {
       card.dataset.expanded = 'true'; button.setAttribute('aria-expanded','true'); card.querySelector('.showcase-detail').hidden = false;
-      detailTimer = setTimeout(() => move(1), 4000);
+      schedule();
     } else schedule();
   });
   serviceDeck.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
-    if (event.key === 'Escape') { closeDetails(); schedule(); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1, true); }
+    if (event.key === 'Escape') { closeDetails(); pauseAfterInteraction(); }
     if (event.key === ' ' && event.target === serviceDeck) { event.preventDefault(); paused = !paused; schedule(); }
   });
   serviceDeck.addEventListener('dragstart', event => event.preventDefault());
   serviceDeck.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('.showcase-detail')) return;
+    if (event.button !== 0) return;
     clearTimeout(timer);
-    pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false};
+    pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false,dragAllowed:!event.target.closest('.showcase-detail')};
     suppressClick = false;
   });
   serviceDeck.addEventListener('pointermove', event => {
-    if (!pointer || pointer.id !== event.pointerId) return;
+    if (!pointer || pointer.id !== event.pointerId || !pointer.dragAllowed) return;
     const dx = event.clientX-pointer.x, dy = event.clientY-pointer.y;
     if (!pointer.horizontal && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.15) {
       pointer.horizontal=true; serviceDeck.setPointerCapture(event.pointerId); serviceDeck.dataset.dragging='true';
@@ -205,15 +213,15 @@ if (serviceDeck) {
     const dx=pointer.dx, horizontal=pointer.horizontal;
     if (serviceDeck.hasPointerCapture(event.pointerId))serviceDeck.releasePointerCapture(event.pointerId);
     resetDrag();
-    if (horizontal && Math.abs(dx)>25) { suppressClick=true; setTimeout(()=>{suppressClick=false;},300); move(dx<0?1:-1); }
-    else schedule();
+    if (horizontal && Math.abs(dx)>25) { suppressClick=true; setTimeout(()=>{suppressClick=false;},300); move(dx<0?1:-1, true); }
+    else pauseAfterInteraction();
   },{passive:true});
-  window.addEventListener('pointercancel',()=>{resetDrag();schedule();},{passive:true});
+  window.addEventListener('pointercancel',()=>{if(!pointer)return;resetDrag();pauseAfterInteraction();},{passive:true});
   serviceDeck.addEventListener('wheel', event => {
     if (Math.abs(event.deltaX)<=Math.abs(event.deltaY) || Math.abs(event.deltaX)<2) return;
     if(event.cancelable)event.preventDefault();
     clearTimeout(timer); clearTimeout(wheelTimer); wheelDistance+=event.deltaX;
-    wheelTimer=setTimeout(()=>{const direction=Math.sign(wheelDistance);const distance=Math.abs(wheelDistance);wheelDistance=0;if(distance>25)move(direction);else schedule();},120);
+    wheelTimer=setTimeout(()=>{const direction=Math.sign(wheelDistance);const distance=Math.abs(wheelDistance);wheelDistance=0;if(distance>25)move(direction, true);else pauseAfterInteraction();},120);
   },{passive:false});
   if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.15}).observe(serviceDeck);
   else {visible=true;schedule();}
