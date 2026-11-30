@@ -81,7 +81,7 @@ export function RecoveryHero({ bookingHref, callHref, whatsappHref }: { bookingH
           <p className="hero-arrival"><span>Within Dubai arrival time 15 minutes</span></p>
           </div>
           <figure className="hero-ad-visual">
-            <div className="hero-drive"><img className="hero-ad-truck" src="/assets/hero-bugatti-recovery-1280.webp" srcSet="/assets/hero-bugatti-recovery-640.webp 640w, /assets/hero-bugatti-recovery-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 55vw" width="1536" height="1024" alt="Unbranded black and red luxury sports car secured on a charcoal flatbed recovery truck with orange trim" fetchPriority="high" decoding="async" /><svg className="hero-wheel-overlay" viewBox="0 0 1280 853" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <div className="hero-drive"><img className="hero-ad-truck" src="/assets/hero-bugatti-recovery-1280.webp" srcSet="/assets/hero-bugatti-recovery-640.webp 640w, /assets/hero-bugatti-recovery-960.webp 960w, /assets/hero-bugatti-recovery-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 55vw" width="1536" height="1024" alt="Unbranded black and red luxury sports car secured on a charcoal flatbed recovery truck with orange trim" fetchPriority="high" decoding="async" /><svg className="hero-wheel-overlay" viewBox="0 0 1280 853" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
               {[[143, 614, 15, 38], [540, 687, 29, 53]].map(([x, y, rx, ry], i) => (
                 <g key={i} transform={`translate(${x} ${y}) scale(${rx} ${ry})`}>
                   <defs><clipPath id={'hero-rim-' + i} clipPathUnits="userSpaceOnUse"><circle r="1" /></clipPath></defs>
@@ -91,7 +91,7 @@ export function RecoveryHero({ bookingHref, callHref, whatsappHref }: { bookingH
                 </g>
               ))}
             </svg></div>
-            <span className="hero-ad-diamond" aria-hidden="true"><img src="/assets/hero-bugatti-recovery-640.webp" width="640" height="427" alt="" decoding="async" /></span>
+            <span className="hero-ad-diamond" aria-hidden="true"><img src="/assets/hero-bugatti-recovery-160.webp" width="160" height="107" alt="" decoding="async" /></span>
           </figure>
           <div className="hero-ad-details">
           <p className="hero-description"><strong className="hero-service-list">Car towing, Luxury &amp; Sports car recovery/towing, Flatbed car towing &amp; recovery, roadside assistance, car breakdown recovery, desert and off-road car recovery, motorcycle transport, accident car recovery, Full DOWN AND BOX CAR RECOVERY, emergency car recovery and towing, Basement car recovery</strong><span className="hero-availability">Call us. We are available 24 by 7.</span></p>

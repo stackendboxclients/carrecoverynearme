@@ -7,8 +7,8 @@ export function enrichPages(pages, business, services) {
     const [path] = page;
     if (path === '/') {
       page[1] = 'Car Recovery Dubai | 24/7 Towing & Roadside Assistance';
-      page[2] = 'Need car recovery in Dubai? Call +971 50 414 1048 for towing, flatbed transport and roadside assistance. Confirm your pickup, arrival estimate and quote.';
-      page[3] = page[3].replace('<!-- recovery-map -->', `<!-- recovery-map --><section class="section wrap narrow"><h2>Car recovery near you in Dubai</h2><p>Share your pickup location, vehicle condition and destination by phone or WhatsApp. The team checks access and available recovery equipment, then confirms the arrival estimate and quote. For a basement pickup, include the parking level and height limit.</p><p><a href="/services/">Compare recovery services</a> · <a href="/car-recovery-price-dubai/">Understand recovery pricing</a> · <a href="/areas/">Dubai pickup information</a> · <a href="/blogs/dubai-breakdown-recovery-checklist/">Prepare for a breakdown pickup</a></p></section>`);
+      page[2] = 'Need car recovery in Dubai? Call or WhatsApp +971 50 414 1048 for towing, flatbed transport and roadside assistance. Confirm your pickup ETA and quote.';
+      page[3] = page[3].replace('<!-- recovery-map -->', `<!-- recovery-map --><section class="section wrap narrow recovery-nearby"><h2>Car recovery near you in Dubai</h2><p>Share your pickup location, vehicle condition and destination by phone or WhatsApp. The team checks access and available recovery equipment, then confirms the arrival estimate and quote. For a basement pickup, include the parking level and height limit.</p><p><a href="/services/">Compare recovery services</a> · <a href="/car-recovery-price-dubai/">Understand recovery pricing</a> · <a href="/areas/">Dubai pickup information</a> · <a href="/blogs/dubai-breakdown-recovery-checklist/">Prepare for a breakdown pickup</a></p></section>`);
     }
     if (path.startsWith('/services/') && path !== '/services/') {
       const slug = path.split('/')[2];
@@ -42,6 +42,10 @@ export function seoHead(path, title, description, business, services, articleDat
     {'@type':'Organization','@id':orgId,name:business.name,url:business.domain+'/',telephone:business.phone,email:business.email,logo:business.domain+'/assets/dcr-brand-480.webp',areaServed:{'@type':'City',name:'Dubai'}},
     {'@type':'WebSite','@id':business.domain+'/#website',url:business.domain+'/',name:business.name,publisher:{'@id':orgId},inLanguage:'en'},
     {'@type':path.startsWith('/blogs/') && path !== '/blogs/' ? 'Article' : 'WebPage','@id':url+'#page',url,name:title,headline:title,description,inLanguage:'en',isPartOf:{'@id':business.domain+'/#website'},publisher:{'@id':orgId}},
+  ];
+  nodes[0].contactPoint = [
+    {'@type':'ContactPoint',contactType:'customer service',telephone:business.phone,email:business.email,url:business.domain+'/contact/',areaServed:'AE'},
+    {'@type':'ContactPoint',contactType:'WhatsApp enquiries',telephone:business.phone,url:'https://wa.me/'+business.whatsapp,areaServed:'AE'}
   ];
   if (path !== '/') {
     const crumbs = [{name:'Home',item:business.domain+'/'}];

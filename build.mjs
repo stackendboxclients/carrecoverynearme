@@ -312,6 +312,7 @@ await cp('service-editorial', 'dist/assets/service-editorial', { recursive: true
 await cp('enhanced-black-honeycomb.webp', 'dist/assets/enhanced-black-honeycomb.webp');
 await cp('closing-recovery-white-truck-clean.webp', 'dist/assets/closing-recovery-white-truck-clean.webp');
 await cp('closing-recovery-truck.webp', 'dist/assets/closing-recovery-truck.webp');
+for (const asset of ['hero-bugatti-recovery-960.webp','hero-bugatti-recovery-160.webp','closing-recovery-mask-768.webp']) await cp(asset, `dist/assets/${asset}`);
 for (const file of ['service-honeycomb-slim-wide.webp', 'service-honeycomb-slim-mobile.webp']) await cp(file, `dist/assets/${file}`);
 for (const file of ['hero-dubai-gwagon-night.webp', 'hero-dubai-gwagon-night-mobile.webp']) {
   await cp(file, `dist/assets/${file}`);

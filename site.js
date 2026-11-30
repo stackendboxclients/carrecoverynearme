@@ -121,11 +121,12 @@ if (form) {
 }
 
 
-// Only the active service is visible; the next vehicle moves into the foreground.
+// Timed service slider, with pointer and trackpad navigation.
 const serviceDeck = document.querySelector('.showcase-grid');
 if (serviceDeck) {
   const cards = [...serviceDeck.querySelectorAll('.showcase-card')];
   let current = 0, timer = 0, detailTimer = 0, visible = false, pointer = null, suppressClick = false, paused = false;
+  let wheelDistance = 0, wheelTimer = 0;
   const wrap = n => (n + cards.length) % cards.length;
   function closeDetails() {
     clearTimeout(detailTimer);
@@ -136,64 +137,88 @@ if (serviceDeck) {
       let offset = wrap(index - current);
       if (offset > cards.length / 2) offset -= cards.length;
       const depth = Math.abs(offset);
-      const show = depth === 0;
       if (depth <= 1) card.querySelector('.showcase-photo').loading = 'eager';
-      card.style.setProperty('--deck-x', `${offset * 64}%`);
-      card.style.setProperty('--deck-y', `${depth * 18}px`);
-      card.style.setProperty('--deck-z', `${-depth * 180}px`);
-      card.style.setProperty('--deck-angle', `${offset * -18}deg`);
-      card.style.setProperty('--deck-scale', String(depth === 0 ? 1 : depth === 1 ? .72 : .5));
+      card.style.setProperty('--deck-x', `${offset * 180}%`);
       card.style.zIndex = String(5 - depth);
-      card.style.opacity = show ? '1' : '0';
-      card.style.visibility = show ? 'visible' : 'hidden';
+      card.style.opacity = depth <= 1 ? '1' : '0';
+      card.style.visibility = depth <= 1 ? 'visible' : 'hidden';
       card.inert = offset !== 0;
       card.dataset.active = String(offset === 0);
     });
     serviceDeck.dataset.current = String(current);
   }
-  function schedule(delay = 2000) {
+  function schedule(delay = 1000) {
     clearTimeout(timer);
     if (visible && !document.hidden && !reducedMotion.matches && !pointer && !paused && !serviceDeck.querySelector('[data-expanded]')) timer = setTimeout(() => move(1), delay);
   }
-  function move(direction, manual = false) {
-    const outgoing = cards[current];
-    if(outgoing.contains(document.activeElement))serviceDeck.focus({preventScroll:true});
-    closeDetails(); current = wrap(current + direction); paint();
-    schedule(manual ? 5000 : 2000);
+  function resetDrag() {
+    pointer = null;
+    serviceDeck.removeAttribute('data-dragging');
+    serviceDeck.style.setProperty('--drag-x','0px');
+  }
+  function move(direction) {
+    if(cards[current].contains(document.activeElement))serviceDeck.focus({preventScroll:true});
+    closeDetails(); current = wrap(current + direction); paint(); schedule();
   }
   serviceDeck.dataset.deck = 'true'; paint();
-  document.querySelector('[data-service-prev]').addEventListener('click', () => move(-1, true));
-  document.querySelector('[data-service-next]').addEventListener('click', () => move(1, true));
-
+  document.querySelector('[data-service-prev]').addEventListener('click', () => move(-1));
+  document.querySelector('[data-service-next]').addEventListener('click', () => move(1));
   serviceDeck.addEventListener('click', event => {
-    if (event.target.closest('.showcase-close')) { closeDetails(); move(1); return; }
+    if (suppressClick) { suppressClick = false; event.preventDefault(); return; }
+    if (event.target.closest('.showcase-close')) { closeDetails(); schedule(); return; }
     const button = event.target.closest('.showcase-open');
-    if (!button || suppressClick) { suppressClick = false; return; }
+    if (!button) return;
     const card = button.closest('.showcase-card');
     const expanded = button.getAttribute('aria-expanded') !== 'true';
-    closeDetails();
-    if (expanded) { card.dataset.expanded = 'true'; button.setAttribute('aria-expanded','true'); card.querySelector('.showcase-detail').hidden = false; detailTimer = setTimeout(() => move(1), 5000); } else { move(1); return; }
-    schedule(5000);
+    clearTimeout(timer); closeDetails();
+    if (expanded) {
+      card.dataset.expanded = 'true'; button.setAttribute('aria-expanded','true'); card.querySelector('.showcase-detail').hidden = false;
+      detailTimer = setTimeout(() => move(1), 4000);
+    } else schedule();
   });
   serviceDeck.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1, true); }
-    if (event.key === 'Escape') { closeDetails(); schedule(5000); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
+    if (event.key === 'Escape') { closeDetails(); schedule(); }
     if (event.key === ' ' && event.target === serviceDeck) { event.preventDefault(); paused = !paused; schedule(); }
   });
+  serviceDeck.addEventListener('dragstart', event => event.preventDefault());
   serviceDeck.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('.showcase-detail a')) return;
-    clearTimeout(timer); pointer = { id: event.pointerId, x: event.clientX, y: event.clientY }; suppressClick = false;
+    if (event.button !== 0 || event.target.closest('.showcase-detail')) return;
+    clearTimeout(timer);
+    pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false};
+    suppressClick = false;
+  });
+  serviceDeck.addEventListener('pointermove', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX-pointer.x, dy = event.clientY-pointer.y;
+    if (!pointer.horizontal && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.15) {
+      pointer.horizontal=true; serviceDeck.setPointerCapture(event.pointerId); serviceDeck.dataset.dragging='true';
+    }
+    if (pointer.horizontal) {
+      pointer.dx=dx;
+      serviceDeck.style.setProperty('--drag-x',`${Math.max(-serviceDeck.clientWidth,Math.min(serviceDeck.clientWidth,dx))}px`);
+      if (event.cancelable) event.preventDefault();
+    }
   });
   window.addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
-    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y; pointer = null;
-    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { suppressClick = true; move(dx < 0 ? 1 : -1, true); }
-    else schedule(5000);
-  }, { passive: true });
-  window.addEventListener('pointercancel', () => { pointer = null; schedule(5000); }, { passive: true });
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: .15 }).observe(serviceDeck);
-  document.addEventListener('visibilitychange', () => schedule());
-  reducedMotion.addEventListener('change', () => schedule());
+    const dx=pointer.dx, horizontal=pointer.horizontal;
+    if (serviceDeck.hasPointerCapture(event.pointerId))serviceDeck.releasePointerCapture(event.pointerId);
+    resetDrag();
+    if (horizontal && Math.abs(dx)>25) { suppressClick=true; setTimeout(()=>{suppressClick=false;},300); move(dx<0?1:-1); }
+    else schedule();
+  },{passive:true});
+  window.addEventListener('pointercancel',()=>{resetDrag();schedule();},{passive:true});
+  serviceDeck.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaX)<=Math.abs(event.deltaY) || Math.abs(event.deltaX)<2) return;
+    if(event.cancelable)event.preventDefault();
+    clearTimeout(timer); clearTimeout(wheelTimer); wheelDistance+=event.deltaX;
+    wheelTimer=setTimeout(()=>{const direction=Math.sign(wheelDistance);const distance=Math.abs(wheelDistance);wheelDistance=0;if(distance>25)move(direction);else schedule();},120);
+  },{passive:false});
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.15}).observe(serviceDeck);
+  else {visible=true;schedule();}
+  document.addEventListener('visibilitychange',()=>schedule());
+  reducedMotion.addEventListener('change',()=>schedule());
 }
 
 // Load the detailed wallpaper only as visitors approach a section that uses it.

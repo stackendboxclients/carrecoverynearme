@@ -129,7 +129,7 @@ body.has-site-video #services .showcase-grid[data-deck] .showcase-card-content p
 body.has-site-video #services :is(.showcase-position,.showcase-all) { font-size: 1rem; }
 body.has-site-video #services .showcase-all { margin-top: 22px; }
 body.has-site-video #services :is(.showcase-intro h2,.showcase-intro span,.showcase-intro b,.showcase-card-content h3,.showcase-card-content p,.showcase-position,.showcase-position span,.showcase-all) { text-shadow: 0 2px 5px #000, 0 1px 2px #000 !important; }
-body.has-site-video #services .showcase-grid[data-deck] .showcase-card { transition: transform 950ms cubic-bezier(.22,.7,.22,1); }
+body.has-site-video #services .showcase-grid[data-deck] .showcase-card { transition: transform 300ms ease-out; }
 body.has-site-video #services .showcase-controls button { background: #20262d !important; color: #fff !important; border-color: #78828c !important; }
 @media(max-width:600px) {
   body.has-site-video .wallpaper-content #services { background-image: url('/assets/service-honeycomb-slim-mobile.webp'); }
@@ -349,7 +349,7 @@ body.has-site-video #recovery-hero-root .recovery-hero { background: #fff !impor
 .recovery-stories::before { animation-play-state: paused; }
 .recovery-stories[data-divider-visible="true"]::before { animation-play-state: running; }
 .recovery-care-diagram .closing-recovery-image {
-  -webkit-mask-image: url('/assets/closing-recovery-truck.webp'); mask-image: url('/assets/closing-recovery-truck.webp');
+  -webkit-mask-image: url('/assets/closing-recovery-mask-768.webp'); mask-image: url('/assets/closing-recovery-mask-768.webp');
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-mode: alpha;
 }
@@ -458,3 +458,9 @@ body.has-site-video #main .coverage-section h3,body.has-site-video #main .covera
 
 /* Strong white navigation and dark-panel headings. */
 body > header :is(.desktop-nav,.mobile-menu nav){background:rgba(7,16,25,.84);border-radius:7px;padding:8px 12px;gap:14px}body > header nav a,body > header .mobile-menu summary{color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px #000}body > header .mobile-menu summary{background:#101820}body > header nav a:focus-visible{outline:2px solid #fff;outline-offset:4px}body.has-site-video #main .coverage-section :is(h2,h3,summary),body.has-recovery-wallpaper .wallpaper-content :is(.blog-index,.blog-article) :is(h1,h2,h3,h4,summary){color:#fff!important;font-weight:800!important;text-shadow:none!important}#homepage{scroll-margin-top:100px}@media(min-width:851px) and (max-width:1100px){body > header .desktop-nav{gap:10px;padding:8px;font-size:14px}.header-inner .brand--header{width:170px;min-width:150px}}
+
+/* Plain navigation and readable recovery information without extra panels. */
+body > header :is(.desktop-nav,.mobile-menu nav){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}body > header .desktop-nav{padding-block:0!important}body.has-site-video #main .recovery-nearby{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}body.has-site-video #main .recovery-nearby h2{color:#fff!important;font-weight:800!important;-webkit-text-stroke:0!important;text-shadow:none!important}body.has-site-video #main .recovery-nearby :is(p,a){color:#ffd66b!important;font-weight:800!important;-webkit-text-stroke:0!important;text-shadow:none!important}body.has-site-video #main .recovery-nearby a{text-decoration-color:currentColor}
+.showcase-grid[data-deck] .showcase-card{transform:translate3d(calc(-50% + var(--deck-x) + var(--drag-x,0px)),0,0);transition:transform 300ms ease-out,opacity 300ms ease-out;will-change:auto}.showcase-grid[data-dragging=true] .showcase-card{transition:none}.showcase-grid[data-deck]{cursor:grab;user-select:none}.showcase-grid[data-dragging=true]{cursor:grabbing}.showcase-photo{-webkit-user-drag:none}.showcase-grid[data-deck] .showcase-detail{z-index:4}
+
+body.has-site-video #services .showcase-grid[data-dragging=true] .showcase-card{transition:none}@media(prefers-reduced-motion:reduce){body.has-site-video #services .showcase-grid .showcase-card{transition:none}}

@@ -5,7 +5,7 @@
     const response = await fetch('data.json');
     if (!response.ok) throw new Error('Map data unavailable');
     const data = await response.json();
-    if (!Array.isArray(data.points) || data.points.length !== 5 || data.boundary?.type !== 'FeatureCollection') throw new Error('Invalid map data');
+    if (!Array.isArray(data.points) || data.points.length !== 10 || data.boundary?.type !== 'FeatureCollection') throw new Error('Invalid map data');
     const map = L.map('map',{scrollWheelZoom:false});
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
