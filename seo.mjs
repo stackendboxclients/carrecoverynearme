@@ -55,8 +55,8 @@ export function seoHead(path, title, description, business, services, articleDat
   if (articleData) Object.assign(nodes[2], {
     inLanguage: 'en', author: {'@id': orgId},
     dateModified: articleData.updatedAt || '2026-11-30',
-    image: business.domain + '/assets/blog/' + articleData.image + '.webp'
+    ...(articleData.image ? {image: business.domain + '/assets/blog/' + articleData.image + '.webp'} : {})
   });
   const graph = JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c');
-  return `${verification}<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/${articleData ? "blog/" + articleData.image + ".webp" : "hero-orange-recovery-1280.webp"}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
+  return `${verification}<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/${articleData?.image ? "blog/" + articleData.image + ".webp" : "hero-orange-recovery-1280.webp"}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
 }
