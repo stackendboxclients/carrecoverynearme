@@ -70,5 +70,6 @@
       "Is 15 minutes the delivery time?",
       "No. It is the stated Dubai response target for pickup arrival. Confirm the actual estimate and journey timing separately."
     ]
-  ]
+  ],
+  "indexingBatch": "december-recovery-expansion"
 }

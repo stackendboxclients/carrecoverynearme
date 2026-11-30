@@ -390,3 +390,6 @@ for (const [path, title, description, content] of pages) {
 await writeFile('dist/robots.txt', indexable ? `User-agent: *\nAllow: /\nSitemap: ${business.domain}/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path]) => `<url><loc>${business.domain}${path}</loc></url>`).join('')}</urlset>`);
 console.log(`Built ${pages.length} pages for ${business.domain}`);
+
+const newRecoveryGuides = articles.filter(a => a.indexingBatch === 'december-recovery-expansion');
+await writeFile('dist/sitemap-new-recovery-guides.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${newRecoveryGuides.map(a => `<url><loc>${business.domain}/blogs/${a.slug}/</loc><lastmod>${a.updatedAt}</lastmod></url>`).join('')}</urlset>`);

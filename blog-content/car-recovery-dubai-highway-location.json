@@ -70,5 +70,6 @@
       "Does the response target include unloading at the garage?",
       "No. Confirm pickup arrival, loading and delivery timing separately."
     ]
-  ]
+  ],
+  "indexingBatch": "december-recovery-expansion"
 }
