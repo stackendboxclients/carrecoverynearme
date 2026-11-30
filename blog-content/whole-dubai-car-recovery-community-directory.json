@@ -1,7 +1,7 @@
 {
   "slug": "whole-dubai-car-recovery-community-directory",
   "title": "Car Recovery Across Dubai: 224-Community Pickup Directory",
-  "description": "Explore Dubai-wide car towing and recovery coverage, a 224-community directory, familiar area names and a 15-minute response target confirmed for each pickup.",
+  "description": "Dubai-wide car towing and recovery coverage, including desert and outer areas, a 224-community directory and pickup-specific arrival estimates.",
   "category": "Dubai location guides",
   "image": null,
   "imageAlt": "",
@@ -33,10 +33,11 @@
       ]
     },
     {
-      "heading": "Familiar Dubai neighbourhood and development names",
+      "heading": "Dubai city, outer communities and desert recovery coverage",
       "paragraphs": [
         "Customers often use a development, waterfront, business-district or community marketing name rather than an administrative label. The following groups help connect those familiar names to a collection enquiry. They are service-area descriptions, not depot addresses, truck-position reports or claims of a partnership with a development.",
-        "Share the name you know together with a precise map pin. Some developments span more than one administrative community, and a single community can contain several named developments. If your particular building or new development is not named below, contact us with its exact location so the team can assess the pickup rather than assuming it is outside the service discussion."
+        "Share the name you know together with a precise map pin. Some developments span more than one administrative community, and a single community can contain several named developments. If your particular building or new development is not named below, contact us with its exact location so the team can assess the pickup rather than assuming it is outside the service discussion.",
+        "Our Dubai coverage discussion includes the wider emirate, its outer communities and desert pickup points, not just central Dubai. Desert and off-road car recovery requires a location-specific plan. Send the exact vehicle pin, nearest reachable road, terrain, access restrictions and vehicle condition so we can confirm suitable equipment and a realistic arrival estimate. A standard road tow truck may not be able to reach a vehicle deep in soft sand."
       ],
       "bullets": [
         "Dubai Marina, Jumeirah Beach Residence (JBR), Bluewaters Island and Dubai Harbour",
@@ -59,6 +60,23 @@
         "Nad Al Sheba, Meydan, Mohammed Bin Rashid City, Sobha Hartland and District One",
         "Al Awir, Al Ruwayyah, Al Khawaneej outer roads, Al Qudra, Al Marmoom, Lehbab, Margham and Al Lisaili",
         "Hatta, rural communities, outer desert tracks and other Dubai pickup points, with access and arrival confirmed individually"
+      ],
+      "groups": [
+        {
+          "heading": "Dubai desert, rural and outer-area recovery enquiries",
+          "items": [
+            "Al Qudra and the surrounding desert tracks, including access near the lakes where vehicle access is permitted",
+            "Al Marmoom and Saih Al Salam, with protected-area access and any required permissions checked before attendance",
+            "Saih Al Dahal, Al Lesaily, Al Hathmah and outer tracks around these communities",
+            "Lehbab First and Lehbab Second, including enquiries described as the Lahbab or red-dune area",
+            "Al Awir First and Al Awir Second, Enkhali, Al Wohoosh and Nazwah",
+            "Margham, Remah, Margab, Al Maha, Umm Eselay and Yaraah",
+            "Al Fagaa, Grayteesah, Al Yufrah, Madinat Hind and other southern Dubai community locations",
+            "Saih Shuaib, Hessyan and outer Jebel Ali locations, subject to industrial, controlled-land and road access",
+            "Al Rowaiyah, Warsan outer locations, Al Khawaneej outer roads and nearby accessible desert approaches",
+            "Hatta and surrounding Dubai mountain and rural pickup enquiries, with route, equipment, permissions and travel time confirmed separately"
+          ]
+        }
       ]
     },
     {
