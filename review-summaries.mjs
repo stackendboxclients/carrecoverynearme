@@ -128,13 +128,6 @@ export const reviewSummaries = [
     "summarized": true
   },
   {
-    "id": "supplied-626cad47a83094bb",
-    "author": "Abdullah",
-    "rating": null,
-    "text": "The vehicle was collected in Mirdif and delivered safely to a tyre shop in Umm Ramool. The driver arrived on time and treated the car carefully.",
-    "summarized": true
-  },
-  {
     "id": "supplied-4fe8369158581272",
     "author": "Customer",
     "rating": null,

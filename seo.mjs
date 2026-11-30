@@ -1,44 +1,6 @@
 // Search metadata and original editorial content. Business facts come from business.json.
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const section = (title, paragraphs) => `<h2>${escapeHtml(title)}</h2>${paragraphs.map(p => `<p>${p}</p>`).join('')}`;
-const article = (title, intro, sections) => `<section class="section wrap narrow"><a href="/blogs/">Recovery guides</a><h1>${title}</h1><p>${intro}</p>${sections.map(([h,ps]) => section(h,ps)).join('')}<h2>Discuss your pickup</h2><p><a href="/book/">Prepare a recovery enquiry</a> with your pickup point, vehicle details and destination. The team confirms availability, equipment, timing and the quote before you agree.</p></section>`;
-const guides = {
-  '/blogs/dubai-breakdown-recovery-checklist/': {
-    title: 'Car Breakdown in Dubai: Recovery Pickup Checklist',
-    description: 'Prepare for breakdown recovery in Dubai. What to send the dispatcher, how to confirm a towing quote and what to check at pickup and handover.',
-    intro: 'When your car cannot continue its journey in Dubai, clear pickup details help the recovery team assess the right vehicle and loading method. Use this checklist once you are somewhere safe.',
-    sections: [
-      ['Share an exact pickup point', ['Send a map pin together with the road direction, nearby exit or building entrance. A tower name alone may lead to the wrong side of the building. If the vehicle is inside a car park, include the parking level, height limit and a contact who can open the barrier.', 'On divided roads, describe the direction you were travelling. For a shopping centre or private development, say whether a recovery truck needs permission to enter. Share photos only when you can take them safely.']],
-      ['Describe the fault without guessing the repair', ['Tell the dispatcher what happened: the engine stopped, the vehicle will not start, a wheel is damaged or the car is overheating. Mention visible leaks, warning lights and any collision damage. Describe what you observed instead of assuming that the battery or gearbox needs replacing.', 'Include the make, model, vehicle type and whether it is electric, automatic or modified. Say whether the wheels turn, the steering works and the car can shift into neutral. These details affect how it can be loaded.']],
-      ['Confirm the equipment and quote', ['Ask whether roadside assistance is suitable or whether the car needs transport. A jump-start request and a vehicle with locked wheels may need different equipment. For a low car or restricted basement, explain the access before a truck leaves.', 'Give the exact drop-off address and request a total quote. Ask whether loading difficulty, access restrictions, waiting or a different destination would change it. Keep the agreed scope and amount in the same message thread. Read more about <a href="/car-recovery-price-dubai/">what affects recovery prices in Dubai</a>.']],
-      ['Agree on arrival and handover', ['Request an arrival estimate for your exact pickup rather than assuming a city-wide response time. Traffic, access and truck availability can change the estimate. Keep your phone reachable and update the dispatcher if the pickup point changes.', 'When it is safe, record existing damage and remove valuables. Confirm who will receive the vehicle, the destination opening hours and what happens if the workshop is closed. Ask for confirmation when the vehicle reaches the agreed location.']],
-      ['Choose the relevant recovery service', ['For a mechanical breakdown, see <a href="/services/emergency-recovery/">breakdown recovery in Dubai</a>. For a vehicle that needs platform transport, review <a href="/services/flatbed-towing/">flatbed towing</a>. If the car is damaged after a collision, confirm that it may be moved before arranging <a href="/services/accident-recovery/">accident recovery</a>. This checklist covers booking preparation, not emergency or medical instructions.']],
-    ],
-  },
-  '/blogs/flatbed-luxury-vehicle-transport-dubai/': {
-    title: 'Flatbed Towing in Dubai: Low and Luxury Car Pickup Guide',
-    description: 'Plan flatbed transport for a low or luxury car in Dubai. Check ground clearance, locked wheels, ramp access, restraints and the destination handover.',
-    intro: 'A low bumper, an immobilised wheel or a steep driveway can change the loading plan. Discuss the vehicle and both addresses before confirming flatbed transport in Dubai.',
-    sections: [
-      ['Explain the clearance and vehicle condition', ['Share the make and model, any lowered suspension, and photos of the front and rear clearance when safe. Mention damaged bodywork, a flat tyre, steering lock or an inability to select neutral. Do not assume that the truck shown in a website photograph is the equipment being dispatched.', 'Tell the team about manufacturer transport instructions or vehicle-specific recovery points. Electric vehicles and specialist drivetrains can have particular requirements. Ask the operator to check the vehicle guidance before agreeing on a method.']],
-      ['Check access at both ends', ['A truck may reach a building without being able to enter its basement or turn around at the delivery point. Share entrance height, ramp shape, sharp turns, gate width and any rules for contractor vehicles. The plan needs to cover the path from the parked vehicle to the truck.', 'At the destination, confirm there is space to unload and someone available to receive the car. If the workshop entrance has a steep slope, mention it before booking. A roadside drop-off and an indoor handover are different jobs.']],
-      ['Agree on loading and restraints', ['Ask how the operator intends to load the car and secure it for transport. Explain any wheel damage or fragile trim before loading starts. The operator should choose equipment and restraint points appropriate to the particular vehicle and its condition.', 'Record existing damage when it is safe and keep the collection and delivery contacts in one message thread. Ask what insurance applies to the specific transport job if this matters to your booking. No insurance or damage-free guarantee should be assumed from illustrative photography.']],
-      ['Choose open flatbed or enclosed transport', ['An open flatbed and an enclosed trailer have different access and dimensional requirements. Enclosed transport needs its own equipment confirmation, vehicle fit check and quote. Ask about <a href="/services/full-down-box-recovery/">enclosed car transport</a> if that is what you need.', 'For platform transport, use the <a href="/services/flatbed-towing/">flatbed towing enquiry</a>. For a specialist vehicle, see <a href="/services/luxury-car-transport/">luxury and sports car transport</a>. Share the destination and timing before requesting a final price.']],
-    ],
-  },
-  '/blogs/motorcycle-offroad-recovery-dubai/': {
-    title: 'Motorcycle and Off-Road Recovery in Dubai: Booking Details',
-    description: 'Send the right details for motorcycle transport or sand recovery in Dubai. Check bike condition, terrain, road access, suitable equipment and quotes.',
-    intro: 'Motorcycle transport and off-road recovery need different equipment. Choose the relevant checklist below so the dispatcher can assess the actual job before confirming a pickup.',
-    sections: [
-      ['For a motorcycle, describe stability and wheel movement', ['Send the make, model and approximate weight if known. Say whether the bike can roll, whether the steering is locked and whether either wheel or the stand is damaged. Mention any luggage or fitted accessories that affect width or handling.', 'Ask how the bike will be supported and restrained for transport. A motorcycle with damaged forks or a puncture may need a different approach from a rideable bike going to a workshop. Share pickup access, destination and who will receive it. See <a href="/services/motorcycle-towing/">motorcycle transport in Dubai</a>.']],
-      ['For sand recovery, explain the terrain', ['Send an accurate map pin, the nearest accessible road and photographs of the vehicle position if safe. Describe soft sand, slopes, visible damage and how deeply the vehicle is stuck. Explain whether there is a clear route to reach it.', 'Tell the team whether the engine runs and whether the vehicle can move at all. Avoid describing a location only by a distant landmark. The recovery operator needs to assess access and suitable equipment before agreeing to attend.']],
-      ['Separate getting unstuck from onward transport', ['A pull-out to an accessible road and a tow to a workshop are separate parts of the job. Tell the team which outcome you need. If the car may be damaged, explain that before agreeing on a plan.', 'Confirm what is included in the quote, any restrictions on access and how changing conditions affect the estimate. Specialist off-road availability should be checked directly. Use the <a href="/services/desert-recovery/">desert and off-road recovery page</a> to prepare the enquiry.']],
-      ['Confirm the plan before dispatch', ['Keep the location, vehicle details, destination and agreed scope together. Ask for a realistic arrival estimate for the actual terrain or parking access. Tell the dispatcher if the vehicle position changes.', 'For either type of pickup, agree on the handover contact and document existing damage where safe. If the vehicle needs platform transport after extraction, discuss <a href="/services/flatbed-towing/">flatbed towing</a> as part of the same booking.']],
-    ],
-  },
-};
-
 export function enrichPages(pages, business, services) {
   for (const page of pages) {
     const [path] = page;
@@ -56,12 +18,6 @@ export function enrichPages(pages, business, services) {
       page[3] = page[3].replace('<h2>Respectful support, clear communication</h2>', `<h2>Plan your ${escapeHtml(service[1].toLowerCase())} pickup</h2>`);
       page[3] = page[3].replace('</section>', `${section('What affects the recovery quote?', ['Pickup and drop-off distance, vehicle condition and loading access affect the job. Mention locked wheels, restricted height or off-road access before requesting a price. <a href="/car-recovery-price-dubai/">See the recovery quote checklist</a> and confirm the scope directly with the team.'])}<p><a href="/blogs/dubai-breakdown-recovery-checklist/">Pickup preparation checklist</a> · <a href="/services/flatbed-towing/">Flatbed transport details</a> · <a href="/contact/">Contact the recovery team</a></p></section>`);
     }
-    if (guides[path]) {
-      const guide = guides[path];
-      page[1] = guide.title;
-      page[2] = guide.description;
-      page[3] = article(guide.title, guide.intro, guide.sections);
-    }
     if (path === '/contact/') {
       page[1] = 'Contact Car Recovery in Dubai';
       page[2] = 'Call or WhatsApp +971 50 414 1048 for Dubai vehicle recovery enquiries. Share your location, vehicle condition and drop-off to confirm a quote.';
@@ -73,7 +29,7 @@ export function enrichPages(pages, business, services) {
   return pages;
 }
 
-export function seoHead(path, title, description, business, services) {
+export function seoHead(path, title, description, business, services, articleData) {
   const verification = path === '/' && business.googleSiteVerification
     ? `<meta name="google-site-verification" content="${escapeHtml(business.googleSiteVerification)}">`
     : '';
@@ -93,6 +49,11 @@ export function seoHead(path, title, description, business, services) {
   }
   const service = services.find(s => path === `/services/${s[0]}/`);
   if (service) nodes.push({'@type':'Service','@id':url+'#service',name:service[1]+' in Dubai',serviceType:service[1],url,description,provider:{'@id':orgId},areaServed:{'@type':'City',name:'Dubai'}});
+  if (articleData) Object.assign(nodes[2], {
+    inLanguage: ['en', 'ar'], author: {'@id': orgId},
+    datePublished: '2026-11-30', dateModified: '2026-11-30',
+    image: business.domain + '/assets/blog/' + articleData.image + '.webp'
+  });
   const graph = JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c');
-  return `${verification}<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/hero-orange-recovery-1280.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
+  return `${verification}<meta property="og:type" content="${path.startsWith('/blogs/') && path !== '/blogs/' ? 'article' : 'website'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(url)}"><meta property="og:site_name" content="${escapeHtml(business.name)}"><meta property="og:image" content="${business.domain}/assets/${articleData ? "blog/" + articleData.image + ".webp" : "hero-orange-recovery-1280.webp"}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${graph}</script>`;
 }

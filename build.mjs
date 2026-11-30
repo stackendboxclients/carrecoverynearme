@@ -7,10 +7,11 @@ import { recoveryKinetic } from './recovery-kinetic.mjs';
 import { recoveryFeedback } from './recovery-feedback.mjs';
 import { recoveryStories } from './recovery-stories.mjs';
 import { serviceDetails, arrivalNote } from './service-details.mjs';
+import { loadArticles, articlePage, blogIndex, blogStyles } from './blog.mjs';
 import { enrichPages, seoHead, escapeHtml } from './seo.mjs';
 
 const business = JSON.parse(await readFile('business.json', 'utf8'));
-const services = [
+const allServices = [
   ['car-towing', 'Car towing', 'Arrange transport to a garage, home, or another destination.', '01'],
   ['emergency-recovery', 'Breakdown car recovery', 'Arrange pickup when your vehicle can’t continue the journey.'],
   ['flatbed-towing', 'Flatbed car towing & recovery', 'Ask about flatbed transport for a vehicle that needs to be carried off the road.', '03'],
@@ -30,6 +31,7 @@ const services = [
   ['emergency-car-recovery-towing', 'Emergency car recovery and towing', 'Request urgent recovery and towing for a stranded car.'],
   ['basement-car-recovery', 'Basement car recovery', 'Arrange recovery from basement and underground parking.'],
 ];
+const services = allServices.filter(([slug]) => ["car-towing", "emergency-recovery", "flatbed-towing", "roadside-assistance", "accident-recovery", "luxury-car-transport", "desert-recovery", "motorcycle-towing", "full-down-box-recovery", "emergency-car-recovery-towing", "basement-car-recovery"].includes(slug));
 const name = business.name;
 const contactReady = Boolean(business.whatsapp || business.phone);
 const indexable = business.launchReady && Boolean(business.whatsapp);
@@ -86,13 +88,13 @@ const serviceAdvice = [
 ];
 const editorialImage = slug => {
   if (slug === 'full-down-box-recovery') return '/assets/service-editorial/enclosed.webp';
-  if (['battery-assistance','fuel-delivery','roadside-assistance'].includes(slug)) return '/assets/service-editorial/roadside.webp';
+  if (['battery-assistance','roadside-assistance'].includes(slug)) return '/assets/service-editorial/roadside.webp';
   if (['car-towing','flatbed-towing','car-recovery','passing-assistance'].includes(slug)) return '/assets/service-editorial/safe-loading.webp';
-  const fallback = {'tyre-assistance':'emergency-recovery','truck-recovery':'vehicle-recovery'};
+  const fallback = {'truck-recovery':'vehicle-recovery'};
   return `/assets/recovery-scenes/${fallback[slug] || slug}.webp`;
 };
 const servicePhoto = (slug, title, eager = false) => `<figure class="service-editorial-photo"><img src="${editorialImage(slug)}" alt="Illustration of ${title.toLowerCase()} in Dubai" width="1536" height="1024" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><figcaption>Illustrative service photography</figcaption></figure>`;
-const cards = services.map(([slug, title, description], index) => `<article class="service-card">${servicePhoto(slug,title)}<span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${serviceIcons[index] ?? serviceIcons[11]}</svg></span><h3>${title}</h3><p>${description}</p><a href="/services/${slug}/">Explore service <span aria-hidden="true">↗</span></a></article>`).join('');
+const cards = services.map(([slug, title, description], index) => `<article class="service-card">${servicePhoto(slug,title)}<span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${serviceIcons[allServices.findIndex(s => s[0] === slug)] ?? serviceIcons[11]}</svg></span><h3>${title}</h3><p>${description}</p><a href="/services/${slug}/">Explore service <span aria-hidden="true">↗</span></a></article>`).join('');
 const enquiryIcons = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   person: '<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>',
@@ -202,7 +204,7 @@ const showcaseServices = [
   ['car-recovery', 'Car recovery'],
   ['emergency-car-recovery-towing', 'Emergency car recovery and towing'],
   ['basement-car-recovery', 'Basement car recovery'],
-];
+].filter(([slug]) => services.some(s => s[0] === slug));
 const showcaseDescriptions = {
   'car-towing': 'Move your car to a garage or destination across Dubai.',
   'roadside-assistance': 'Get help with common roadside vehicle problems.',
@@ -281,26 +283,22 @@ ${recoveryFeedback(business)}
 ${faq}
 
 </div>`;
-const guides = [
-  ['dubai-breakdown-recovery-checklist', 'Dubai breakdown checklist', 'Once you’re somewhere safe, note the nearest exit, parking level, or landmark. Share your map pin, vehicle make and model, and whether it can roll and steer. Mention warning lights, leaks, or damage before arranging transport.'],
-  ['flatbed-luxury-vehicle-transport-dubai', 'Planning Flatbed car towing & recovery', 'Mention low ground clearance, wheel locks, or a car that cannot go into neutral. Tell the team about ramps, basement entrances, and tight turns at both addresses. Confirm the pickup plan before moving the vehicle.'],
-  ['motorcycle-offroad-recovery-dubai', 'Motorcycle transport and desert and off-road car recovery', 'Share your bike type, approximate weight, and whether the wheels turn. For an off-road pickup, provide a map pin, terrain details, and the nearest point accessible by road. Ask the team what equipment is suitable.'],
-];
 const pages = [
   ['/', name, 'Car towing, breakdown recovery, and roadside assistance in Dubai.', home],
   ['/services/', 'Recovery services', 'Explore vehicle recovery and roadside assistance in Dubai.', `<section class="section wrap"><h1>Recovery services</h1><div class="service-grid">${cards}</div></section>`],
-  ...services.map(([slug, title, description], index) => [`/services/${slug}/`, title, description, `<section class="section wrap narrow service-detail-page"><a class="back-link" href="/services/">← All services</a><h1>${title}</h1><p>${description}</p>${servicePhoto(slug,title,true)}<h2>Careful recovery, planned around your vehicle</h2><p>${serviceDetails[slug]}</p><h2>Respectful support, clear communication</h2><p>Tell us what matters for your vehicle. We plan suitable loading access, discuss the transport method, and confirm the destination before dispatch. Ask for wheel restraints, clearance checks and a careful handover appropriate to your car.</p><h2>Pickup and arrival</h2><p>${arrivalNote}</p><h2>What to share with the team</h2><p>${serviceAdvice[index]}</p><div class="service-contact-actions" aria-label="Contact the recovery team">${directContact}</div></section>`]),
+  ...services.map(([slug, title, description], index) => [`/services/${slug}/`, title, description, `<section class="section wrap narrow service-detail-page"><a class="back-link" href="/services/">← All services</a><h1>${title}</h1><p>${description}</p>${servicePhoto(slug,title,true)}<h2>Careful recovery, planned around your vehicle</h2><p>${serviceDetails[slug]}</p><h2>Respectful support, clear communication</h2><p>Tell us what matters for your vehicle. We plan suitable loading access, discuss the transport method, and confirm the destination before dispatch. Ask for wheel restraints, clearance checks and a careful handover appropriate to your car.</p><h2>Pickup and arrival</h2><p>${arrivalNote}</p><h2>What to share with the team</h2><p>${serviceAdvice[allServices.findIndex(s => s[0] === slug)]}</p><div class="service-contact-actions" aria-label="Contact the recovery team">${directContact}</div></section>`]),
   ['/book/', 'Request recovery', 'Share pickup and vehicle details with the recovery team.', booking('h1')],
   ['/about/', 'About', 'How Dubai Car Recovery Near Me handles vehicle recovery enquiries.', `<section class="section wrap narrow"><h1>About Dubai Car Recovery Near Me</h1><p>Tell us what happened, where your vehicle is, and where it needs to go. The recovery team uses those details to confirm what help is available and what it will cost.</p><a class="button" href="/services/">Explore services ↗</a></section>`],
   ['/contact/', 'Contact', 'Contact Dubai Car Recovery Near Me.', `<section class="section wrap narrow"><h1>Contact</h1>${contactReady ? `<div class="actions">${phone}${whatsapp}</div>` : '<p>Business contact details will be added before launch.</p>'}</section>`],
   ['/privacy/', 'Privacy', 'How this website handles enquiry details.', '<section class="section wrap narrow"><h1>Privacy</h1><p>Pickup and contact details entered in the form stay in your browser until you choose to open WhatsApp. Type your pickup address, landmark or map link manually in the optional pickup field. This website does not request your GPS location. WhatsApp handles the message when you choose to send it.</p><h2>Public reviews</h2><p>When you submit a review, your display name, rating, review text and submission date are stored using Vercel and published on this website. Do not include phone numbers, addresses or other private information in your review. A short-lived hashed network identifier is used to limit repeated submissions. Contact the recovery team if you need a review corrected or removed.</p></section>'],
   ['/terms/', 'Terms', 'How recovery enquiries are handled.', '<section class="section wrap narrow"><h1>Terms</h1><p>Submitting an enquiry starts a conversation. The recovery team confirms the pickup plan, price, and availability directly.</p></section>'],
   ['/disclaimer/', 'Disclaimer', 'About service availability and site photography.', '<section class="section wrap narrow"><h1>Disclaimer</h1><p>Service descriptions are general guidance. Ask the team to confirm availability for your vehicle and pickup location. The website photography is illustrative.</p></section>'],
-  ['/blogs/', 'Recovery guides', 'Pickup guidance for drivers and riders in Dubai.', `<section class="section wrap"><h1>Recovery guides</h1><div class="service-grid">${guides.map(([slug,title]) => `<article class="service-card">${servicePhoto(['emergency-recovery','flatbed-towing','motorcycle-towing'][guides.findIndex(g => g[0] === slug)],title)}<h2>${title}</h2><a href="/blogs/${slug}/">Read guide ↗</a></article>`).join('')}</div></section>`],
-  ...guides.map(([slug,title,copy]) => [`/blogs/${slug}/`,title,copy,`<section class="section wrap narrow"><a class="back-link" href="/blogs/">← Recovery guides</a><h1>${title}</h1><p>${copy}</p>${servicePhoto(['emergency-recovery','flatbed-towing','motorcycle-towing'][guides.findIndex(g => g[0] === slug)],title,true)}<h2>Prepare for a careful pickup</h2><p>Stay in a safe place and share a clear pickup point. Describe ground clearance, locked wheels, parking height and any damage so the team can assess suitable equipment before travelling.</p><h2>Agree on timing and the destination</h2><p>Ask for the current arrival estimate, confirm the price and share the exact drop-off address. Traffic, access restrictions and vehicle condition can affect timing. The team can discuss these details before dispatch.</p><h2>Protect your vehicle during transport</h2><p>Point out existing damage and any special loading requirements. Ask the driver to explain the loading plan and wheel restraints. Remove valuables when safe, and arrange who will receive the vehicle at its destination.</p><h2>Talk directly to the recovery team</h2><div class="service-contact-actions">${directContact}</div></section>`]),
 ];
 
 enrichPages(pages, business, services);
+const articles = await loadArticles();
+pages.push(['/blogs/', 'Dubai Car Recovery Blogs | English & Arabic', 'Dubai towing and recovery guides in English and Arabic. Plan flatbed, basement, luxury car, motorcycle and desert recovery pickups.', blogIndex(articles)]);
+pages.push(...articles.map(a => [`/blogs/${a.slug}/`, a.title, a.description, articlePage(a, business, services)]));
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
@@ -308,6 +306,7 @@ await mkdir('dist/assets');
 
 
 await cp('recovery-sharp-metal.webp', 'dist/assets/recovery-sharp-metal.webp');
+await cp('blog-images', 'dist/assets/blog', { recursive: true });
 await cp('service-editorial', 'dist/assets/service-editorial', { recursive: true });
 await cp('enhanced-black-honeycomb.webp', 'dist/assets/enhanced-black-honeycomb.webp');
 await cp('closing-recovery-white-truck-clean.webp', 'dist/assets/closing-recovery-white-truck-clean.webp');
@@ -386,7 +385,7 @@ for (const [path, title, description, content] of pages) {
   const directory = `dist${path}`;
   await mkdir(directory, { recursive: true });
   const canonical = business.domain + path;
-  await writeFile(directory + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(path === '/' ? title : title + ' | ' + name)}</title><meta name="description" content="${escapeHtml(description)}">${seoHead(path, title, description, business, services)}<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}"><link rel="canonical" href="${canonical}"><link rel="icon" href="/assets/dcr-icon.svg" type="image/svg+xml" sizes="any"><script src="${assetUrls['site.js']}" defer></script>${path === '/' ? homepageAssets : `<link rel="stylesheet" href="${assetUrls['design.css']}"><link rel="stylesheet" href="${assetUrls['theme.css']}">`}</head><body class="has-site-video has-recovery-wallpaper${path === '/' ? ' is-home' : ''}"><a class="skip" href="#main">Skip to content</a><header><div class="wrap header-inner">${brand('header')}<nav class="desktop-nav" aria-label="Main">${mainNav}</nav><details class="mobile-menu"><summary>${enquiryIcon('menu')}<span>Menu</span></summary><nav aria-label="Main">${mainNav}</nav></details></div></header><main id="main"${path === '/' ? '' : ' class="wallpaper-content"'}>${path === '/' ? content.replace('<!-- recovery-hero -->', serviceTape + recoveryHero).replace('<!-- recovery-map -->', recoveryMap) : content}</main><footer class="wrap">${brand('footer')}<a class="developer-credit" href="https://www.stackendbox.com/"><img src="/assets/stackendbox-mark.webp" width="30" height="33" alt="" loading="lazy"><span>Developed by stackendbox</span></a><div class="footer-links"><a href="/services/">Services</a><a href="/contact/">Contact</a><a href="/areas/">Dubai pickups</a><a href="/car-recovery-price-dubai/">Recovery prices</a><a href="/blogs/">Guides</a><a href="/privacy/">Privacy</a>${emailNav}</div>${footerContacts}</footer><aside class="mobile-actions" aria-label="Recovery actions">${directContact}</aside></body></html>`);
+  await writeFile(directory + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(path === '/' ? title : title + ' | ' + name)}</title><meta name="description" content="${escapeHtml(description)}">${seoHead(path, title, description, business, services, articles.find(a => path === `/blogs/${a.slug}/`))}<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}"><link rel="canonical" href="${canonical}"><link rel="icon" href="/assets/dcr-icon.svg" type="image/svg+xml" sizes="any"><script src="${assetUrls['site.js']}" defer></script>${path === '/' ? homepageAssets : `<link rel="stylesheet" href="${assetUrls['design.css']}"><link rel="stylesheet" href="${assetUrls['theme.css']}">`}${path.startsWith('/blogs/') ? blogStyles : ''}</head><body class="has-site-video has-recovery-wallpaper${path === '/' ? ' is-home' : ''}"><a class="skip" href="#main">Skip to content</a><header><div class="wrap header-inner">${brand('header')}<nav class="desktop-nav" aria-label="Main">${mainNav}</nav><details class="mobile-menu"><summary>${enquiryIcon('menu')}<span>Menu</span></summary><nav aria-label="Main">${mainNav}</nav></details></div></header><main id="main"${path === '/' ? '' : ' class="wallpaper-content"'}>${path === '/' ? content.replace('<!-- recovery-hero -->', serviceTape + recoveryHero).replace('<!-- recovery-map -->', recoveryMap) : content}</main><footer class="wrap">${brand('footer')}<a class="developer-credit" href="https://www.stackendbox.com/"><img src="/assets/stackendbox-mark.webp" width="30" height="33" alt="" loading="lazy"><span>Developed by stackendbox</span></a><div class="footer-links"><a href="/services/">Services</a><a href="/contact/">Contact</a><a href="/areas/">Dubai pickups</a><a href="/car-recovery-price-dubai/">Recovery prices</a><a href="/blogs/">Blogs / <span lang="ar" dir="rtl">المدونة</span></a><a href="/privacy/">Privacy</a>${emailNav}</div>${footerContacts}</footer><aside class="mobile-actions" aria-label="Recovery actions">${directContact}</aside></body></html>`);
 }
 await writeFile('dist/robots.txt', indexable ? `User-agent: *\nAllow: /\nSitemap: ${business.domain}/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path]) => `<url><loc>${business.domain}${path}</loc></url>`).join('')}</urlset>`);

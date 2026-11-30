@@ -3,7 +3,7 @@ export function recoveryEditorial(services, descriptions, icon) {
   const scenes = [
     ['gwagen', 'Black G-Wagon', 'Every vehicle.\nA considered recovery.', 'Car towing, flatbed transport and specialist vehicle recovery, arranged around your pickup and destination.', ['car-towing', 'flatbed-towing', 'luxury-car-transport', 'car-recovery']],
     ['rolls', 'Rolls-Royce', 'When the journey stops.\nWe help you move.', 'Tell us what happened and where you are. Discuss the right assistance for your vehicle and its condition.', ['emergency-recovery', 'emergency-car-recovery-towing', 'accident-recovery', 'roadside-assistance', 'battery-assistance']],
-    ['lamborghini', 'Lamborghini', 'Different situations.\nThe same attention.', 'From low-clearance parking to off-road locations, share the access and terrain before recovery is arranged.', ['desert-recovery', 'basement-car-recovery', 'motorcycle-towing', 'tyre-assistance', 'fuel-delivery']],
+    ['lamborghini', 'Lamborghini', 'Different situations.\nThe same attention.', 'From low-clearance parking to off-road locations, share the access and terrain before recovery is arranged.', ['desert-recovery', 'basement-car-recovery', 'motorcycle-towing']],
     ['bugatti', 'Bugatti', 'Your next destination.\nAcross the UAE.', 'Vehicle pickup in Dubai, with delivery anywhere within Dubai or across the UAE. Discuss transport for your vehicle type.', ['full-down-box-recovery', 'vehicle-recovery', 'heavy-bus-towing', 'truck-recovery', 'passing-assistance']],
   ];
   return `<section class="recovery-editorial recovery-turntable" id="recovery-in-focus" aria-labelledby="editorial-heading">
