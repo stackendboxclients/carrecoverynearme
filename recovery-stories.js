@@ -2,10 +2,28 @@ const section = document.querySelector('.recovery-stories');
 if (section) {
   const rail = section.querySelector('.stories-rail');
   const cards = [...rail.querySelectorAll('.story-card')];
+  // Matching copies on each side let the rail wrap without travelling backwards.
+  const cloneCards = () => cards.map(card => {
+    const copy = card.cloneNode(true);
+    copy.dataset.loopCopy = 'true';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.tabIndex = -1;
+    return copy;
+  });
+  rail.prepend(...cloneCards());
+  rail.append(...cloneCards());
+  const physicalCards = [...rail.querySelectorAll('.story-card')];
   const dialog = section.querySelector('.story-dialog');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0, cycle = 0, popupTimer = 0, scrollTimer = 0;
   let visible = false, paused = false, pointer = null, suppressClick = false, automaticUntil = 0;
+  let position = cards.length;
+  const cardLeft = card => card.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft);
+  function settlePosition() {
+    if (position >= cards.length && position < cards.length * 2) return;
+    position = cards.length + Number(physicalCards[position].dataset.index);
+    rail.scrollTo({ left: cardLeft(physicalCards[position]), behavior: 'instant' });
+  }
   function stop() { clearTimeout(cycle); }
   function schedule(delay = 2000) {
     stop();
@@ -13,7 +31,8 @@ if (section) {
   }
   function paint(index) {
     selected = (index + cards.length) % cards.length;
-    cards.forEach((card, i) => {
+    physicalCards.forEach(card => {
+      const i = Number(card.dataset.index);
       card.dataset.active = String(i === selected);
       card.setAttribute('aria-current', String(i === selected));
       if (i === selected || i === (selected + 1) % cards.length) card.querySelector('img').loading = 'eager';
@@ -21,10 +40,12 @@ if (section) {
     section.style.setProperty('--story-background', `url("${cards[selected].querySelector('img').getAttribute('src')}")`);
   }
   function move(direction, manual = false) {
-    paint(selected + direction);
+    settlePosition();
+    position += direction;
+    paint(Number(physicalCards[position].dataset.index));
     automaticUntil = performance.now() + 1000;
-    const card = cards[selected];
-    rail.scrollTo({ left: card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2, behavior: reduced.matches ? 'instant' : 'smooth' });
+    const card = physicalCards[position];
+    rail.scrollTo({ left: cardLeft(card), behavior: reduced.matches ? 'instant' : 'smooth' });
     schedule(manual ? 5000 : 2000);
   }
   function closePopup() {
@@ -46,9 +67,9 @@ if (section) {
     dialog.showModal();
     popupTimer = setTimeout(closePopup, 5000);
   }
-  cards.forEach((card,index) => card.addEventListener('click', () => {
+  physicalCards.forEach(card => card.addEventListener('click', () => {
     if (suppressClick) { suppressClick = false; return; }
-    openPopup(index);
+    openPopup(Number(card.dataset.index));
   }));
   dialog.addEventListener('click', event => { if (!event.target.closest('a')) closePopup(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); closePopup(); });
@@ -62,9 +83,9 @@ if (section) {
   rail.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
-      const center = rail.scrollLeft + rail.clientWidth / 2;
-      const nearest = cards.reduce((best,card,i) => Math.abs(card.offsetLeft+card.offsetWidth/2-center) < Math.abs(cards[best].offsetLeft+cards[best].offsetWidth/2-center) ? i : best, 0);
-      paint(nearest);
+      position = physicalCards.reduce((best,card,i) => Math.abs(cardLeft(card)-rail.scrollLeft) < Math.abs(cardLeft(physicalCards[best])-rail.scrollLeft) ? i : best, 0);
+      paint(Number(physicalCards[position].dataset.index));
+      settlePosition();
       if (performance.now() > automaticUntil) schedule(5000);
     }, 100);
   }, { passive:true });
@@ -79,4 +100,10 @@ if (section) {
   document.addEventListener('visibilitychange', () => schedule());
   reduced.addEventListener('change', () => schedule());
   paint(0);
+  rail.scrollTo({ left: cardLeft(cards[0]), behavior: 'instant' });
+  // Keep the first visible card aligned after responsive card widths change.
+  new ResizeObserver(() => {
+    position = cards.length + selected;
+    rail.scrollTo({ left: cardLeft(physicalCards[position]), behavior: 'instant' });
+  }).observe(rail);
 }

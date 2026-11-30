@@ -21,9 +21,9 @@ body.has-site-video .recovery-stories .stories-header h2 { font-size: clamp(2rem
 .story-expand-hint svg { width: 16px; height: 16px; }
 .stories-arrow { position: absolute; top: 45%; z-index: 3; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; border: 1px solid #ffffff70 !important; color: #fff; background: #102435e0 !important; }
 .stories-arrow svg { width: 21px; height: 21px; }
-.stories-prev { left: max(28px,calc(50% - 280px)); }
+.stories-prev { left: 8px; }
 .stories-prev svg { rotate: 180deg; }
-.stories-next { right: max(28px,calc(50% - 280px)); }
+.stories-next { right: 8px; }
 .stories-footnote { display: flex; justify-content: center; gap: 18px; margin: 0; padding: 0 18px; text-align: center; font-size: .65rem; color: #c4d1da; }
 .stories-footnote > span:first-child { color: #ffc18e; white-space: nowrap; }
 .story-dialog { width: min(880px,92vw); max-height: 92svh; padding: 0; border: 1px solid #5e7180; border-radius: 20px; background: #0e1b27; color: white; overflow: auto; }
@@ -47,3 +47,11 @@ body.has-site-video .story-dialog #story-dialog-title { font-size: clamp(1.5rem,
 @media(max-width:899px) { .stories-arrow,.showcase-controls { display: none !important; } }
 @media(max-width:600px) { .recovery-stories { padding-top: 32px; } .stories-rail { --story-width: 84vw; gap: 15px; padding-block: 16px 26px; } .recovery-stories .story-card { height: 460px; } .story-copy { padding-inline: 18px; } .stories-footnote { gap: 10px; font-size: .6rem; } .story-dialog-copy { padding: 18px; } }
 @media(prefers-reduced-motion:reduce) { .story-card,.stories-background { transition: none !important; } }
+/* Start at the first card, leaving desktop controls outside the images. */
+.stories-stage { padding-inline: 72px; }
+.stories-rail { padding-inline: 0; scroll-padding-inline: 0; }
+.recovery-stories .story-card { scroll-snap-align: start; transform: none; opacity: 1; }
+@media(max-width:899px) {
+  .stories-stage { padding-inline: 16px; }
+  .stories-arrow { display: none !important; }
+}
