@@ -18,7 +18,7 @@ export function enrichPages(pages, business, services) {
       page[2] = `${service[1]} in Dubai. ${service[2]} Share pickup access and vehicle details to confirm equipment, timing and a quote.`;
       page[3] = page[3].replace(`<h1>${service[1]}</h1>`, `<h1>${service[1]} in Dubai</h1>`);
       page[3] = page[3].replace('<h2>Respectful support, clear communication</h2>', `<h2>Plan your ${escapeHtml(service[1].toLowerCase())} pickup</h2>`);
-      page[3] = page[3].replace('</section>', `${section('What affects the recovery quote?', ['Pickup and drop-off distance, vehicle condition and loading access affect the job. Mention locked wheels, restricted height or off-road access before requesting a price. <a href="/car-recovery-price-dubai/">See the recovery quote checklist</a> and confirm the scope directly with the team.'])}<p><a href="/blogs/dubai-breakdown-recovery-checklist/">Pickup preparation checklist</a> · <a href="/services/flatbed-towing/">Flatbed transport details</a> · <a href="/contact/">Contact the recovery team</a></p></section>`);
+      page[3] = page[3].replace('</section>', `${section('What affects the recovery quote?', ['Pickup and drop-off distance, vehicle condition and loading access affect the job. Mention locked wheels, restricted height or off-road access before requesting a price. <a href="/car-recovery-price-dubai/">See the recovery quote checklist</a> and confirm the scope directly with the team.'])}</section>`);
       const searchContent = serviceSearchContent[slug];
       if (searchContent) {
         page[1] = searchContent.title;
