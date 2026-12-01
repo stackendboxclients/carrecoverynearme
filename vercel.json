@@ -78,6 +78,14 @@
   ],
   "rewrites": [
     {
+      "source": "/blogs/hotel-visitor-car-recovery-dubai/",
+      "destination": "/api/removed-service"
+    },
+    {
+      "source": "/blogs/hotel-visitor-car-recovery-dubai/:path*",
+      "destination": "/api/removed-service"
+    },
+    {
       "source": "/services/fuel-delivery/",
       "destination": "/api/removed-service"
     },

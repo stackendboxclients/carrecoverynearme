@@ -14,7 +14,7 @@ export const serviceSearchContent = {
       ['Should I request a flatbed or another tow truck?', 'The choice depends on the vehicle, its drivetrain, ground clearance, mobility and pickup access. Explain those details and any manufacturer instructions before agreeing to transport. A flatbed carries the vehicle on its platform, but loading access must still be checked.'],
       ['Can the car be delivered from Dubai to another UAE emirate?', 'Transport from a Dubai pickup to another UAE emirate can be arranged with an agreed receiving address. Confirm the complete route quote, the receiving contact and unloading access before dispatch. The pickup ETA and delivery time are separate estimates.']
     ],
-    guides: [['/blogs/dubai-breakdown-recovery-checklist/','Breakdown pickup checklist'],['/car-recovery-price-dubai/','Towing quote information']]
+    guides: [['/blogs/dubai-breakdown-recovery-checklist/','Breakdown pickup checklist'],['/car-recovery-price-dubai/','Towing quote information'],['/blogs/dubai-workshop-recovery-dispatch-checklist/','Workshop vehicle collection checklist']]
   },
   'roadside-assistance': {
     updatedAt: '2026-12-02',
@@ -103,7 +103,7 @@ export const serviceSearchContent = {
     heading: 'Make the transport plan specific to your luxury or sports car',
     paragraphs: [
       'Luxury and sports car recovery in Dubai needs useful vehicle details rather than assumptions based on the badge. Explain low splitters, side skirts, specialist suspension, modifications and any restriction on steering or wheel movement. A lowered car parked in a tower can present different access requirements from the same model ready for collection at street level. Share manufacturer guidance and discuss the loading arrangement before booking.',
-      'Agree on the kind of transport you want, the receiving appointment and the handover contact. Open flatbed transport and enclosed box transport are different arrangements, so state your preference and ask what equipment is available for the car and route. A clear condition record before collection helps everyone understand existing marks and accessories. Include showroom, hotel or residential entry rules where they affect access to the vehicle.'
+      'Agree on the kind of transport you want, the receiving appointment and the handover contact. Open flatbed transport and enclosed box transport are different arrangements, so state your preference and ask what equipment is available for the car and route. A clear condition record before collection helps everyone understand existing marks and accessories. Include showroom or residential entry rules where they affect access to the vehicle.'
     ],
     faq: [
       ['What should I mention about a low sports car?', 'Describe the lowest bodywork, suspension condition, modifications and any known loading restrictions. Send the pickup surface and access details as well as the car model. The team needs these details to assess the approach and proposed transport equipment.'],
@@ -122,7 +122,7 @@ export const serviceSearchContent = {
       'Tell the team about the vehicle type, whether it is stable, any visible damage and how its wheels or underside are affected. Specialist access and equipment must be assessed before a recovery arrangement is confirmed. Sand extraction and transport to a garage are separate parts of the request, so explain whether you need one or both. Remote access and terrain conditions can change the arrival estimate, even within the Dubai service area.'
     ],
     faq: [
-      ['Is a Dubai desert landmark enough to locate a stuck vehicle?', 'A landmark is useful context, but provide the exact map pin and nearest accessible road as well. Distances across sand and the approach route can differ from a straight-line map distance. Describe access restrictions rather than assuming the nearest road reaches the vehicle.'],
+      ['How do I request desert recovery near me in Dubai?', 'Call or WhatsApp the team with the exact vehicle map pin, the nearest accessible road and the vehicle condition. A landmark adds context but does not replace the location. Explain terrain and access restrictions so the team can assess suitable equipment, the arrival estimate and quote.'],
       ['Does desert recovery include onward towing to a garage?', 'Only when that onward journey is agreed as part of the booking. State whether you need extraction, vehicle transport or both, and provide the intended destination. Ask for the complete scope, suitable equipment and quote before dispatch.'],
       ['Does the usual Dubai response target apply to every off-road location?', 'Ask for a location-specific estimate. Terrain, route access, distance from an accessible road and suitable equipment availability affect off-road response. A general Dubai arrival target does not establish an arrival time for a remote desert collection.']
     ],

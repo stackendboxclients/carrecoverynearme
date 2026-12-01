@@ -1,0 +1,87 @@
+{
+  "slug": "dubai-workshop-recovery-dispatch-checklist",
+  "title": "Dubai Car Recovery Dispatch Checklist for Workshop Teams",
+  "description": "A reusable vehicle collection brief for Dubai workshop teams, with practical booking checks, staff handovers and instructions for changes.",
+  "category": "Planning and vehicle care",
+  "image": null,
+  "imageAlt": "",
+  "updatedAt": "2026-12-02",
+  "intro": "Workshop service advisers often arrange a vehicle collection on somebody else's behalf. Information may arrive through the owner, another garage, security and the receiving workshop, with a different person answering each question. This guide provides a short dispatch brief for that coordination task. It is intended for the staff member assembling the request, rather than the owner preparing a single tow. Use the checklist to bring the available facts together, identify what still needs confirming and keep the recovery operator working from the latest instruction.",
+  "sections": [
+    {
+      "heading": "Give each collection one current brief and one decision contact",
+      "paragraphs": [
+        "Start a separate brief for each vehicle. Record who is arranging the move and who can approve changes to its destination, timing or quoted scope. A person opening a workshop gate may help with entry without being the person responsible for transport decisions. Make those roles understandable before the operator has to ask during collection.",
+        "Keep the current request in one message or booking record that your team can find. Include the date and time of the latest update. Avoid forwarding a chain of partly corrected instructions without identifying which details apply. If an address or contact changes, send a complete updated brief and point out the change so an earlier version is less likely to be used."
+      ]
+    },
+    {
+      "heading": "Copy this short vehicle collection brief into your request",
+      "paragraphs": [
+        "Complete the fields you can verify and label unknown details as awaiting confirmation. The brief should describe the actual vehicle and permitted approach, not simply the address of the workshop arranging the job. Use a contact who knows about this collection and is expected to answer."
+      ],
+      "bullets": [
+        "Vehicle and reason: make, model, collection purpose and observed condition.",
+        "Movement: whether it rolls, steers and selects neutral, plus any known restriction.",
+        "Pickup: vehicle map pin, property name, permitted entrance, parking level and bay.",
+        "Access: stated height limit, gate instructions and known loading-space restrictions.",
+        "Release: authorised release contact, reachable number and key arrangement.",
+        "Transport request: equipment preference and vehicle-specific instructions to assess.",
+        "Destination: full receiving address, handover point, contact and opening hours.",
+        "Timing and price: requested window, operator-confirmed estimate and agreed quote.",
+        "Changes: person authorised to approve a revised route, waiting or other scope change.",
+        "Brief updated: date, time and name of the coordinating staff member."
+      ]
+    },
+    {
+      "heading": "Separate requested details from operator-confirmed arrangements",
+      "paragraphs": [
+        "A useful staff record distinguishes a request sent from an arrangement confirmed. For example, a customer's preference for flatbed towing is information for assessment. It does not establish that a particular unit is available or can reach the parking bay. Mark equipment, access questions, arrival estimates and prices as pending until the recovery team has responded.",
+        "Check that the reply concerns the same vehicle, pickup and destination as your current brief. Ask about anything left unresolved, particularly a non-rolling car, restricted basement or receiving appointment. Record the agreed scope in plain language. Keep the pickup arrival estimate separate from delivery timing because access, loading and the journey still sit between those events."
+      ]
+    },
+    {
+      "heading": "Hand the active collection over when the desk changes shifts",
+      "paragraphs": [
+        "A shift handover should explain what has happened and what the next colleague must do. Pass on the current brief, the operator contact and the latest collection update. Identify any unanswered question, such as confirmation from security or whether the garage can receive the vehicle after its usual desk hours.",
+        "Tell the recovery team when the main contact changes instead of expecting a new colleague to recognise an unfamiliar incoming call. Check that the replacement contact can reach the release person and receiving garage. Keep the owner's instructions available to the staff handling the booking, while limiting shared information to what those people need for collection and handover."
+      ]
+    },
+    {
+      "heading": "Report an exception before relying on the original plan",
+      "paragraphs": [
+        "Treat a moved vehicle, unavailable key, closed entrance or changed destination as new information for the operator. State the original instruction, the changed fact and the decision needed. If the car has been moved from a forecourt to underground parking, for example, the earlier equipment and access discussion may need to be revisited.",
+        "Do not promise a revised arrival time or price on the operator's behalf. Ask for the updated plan and pass the response to the people affected. If the receiving garage cannot accept the car, obtain an authorised instruction for the next destination before treating an alternative as agreed. Keep the change decision with the named booking contact rather than leaving the driver and workshop reception to infer it."
+      ]
+    },
+    {
+      "heading": "Close the transport record with a clear receiving handover",
+      "paragraphs": [
+        "Before marking the collection complete, establish the agreed delivery confirmation and who has received the vehicle and keys. Keep the destination, transport receipt where provided and any unresolved handover question together. A workshop repair booking and a vehicle transport instruction can involve different people, so avoid closing one record merely because the other has been updated.",
+        "Review any missing field that caused extra calls, then improve the next dispatch brief. The purpose is a usable operating checklist, not a larger file of customer information. For a Dubai pickup enquiry, Dubai Car Recovery Near Me can discuss the vehicle, access and destination with your coordinating contact. Equipment suitability, availability, timing and the quote still need confirmation for the individual collection."
+      ]
+    }
+  ],
+  "closingHeading": "Send a complete Dubai collection enquiry",
+  "closing": "Call +971 50 414 1048 or use the booking page to prepare a WhatsApp enquiry for Dubai Car Recovery Near Me. Share the current dispatch brief and name the person coordinating the move. Ask the team to confirm the collection arrangements before telling the release contact or receiving garage that dispatch is agreed.",
+  "services": [
+    "car-towing",
+    "flatbed-towing",
+    "basement-car-recovery",
+    "luxury-car-transport"
+  ],
+  "faq": [
+    [
+      "Can our service desk send a request while some details are unknown?",
+      "Send the information available, label unresolved fields clearly and ask what must be confirmed before dispatch. Do not fill a missing height limit, release instruction or receiving contact with a guess."
+    ],
+    [
+      "Should a colleague forward the entire message history at shift change?",
+      "Provide the latest complete brief, current operator update and outstanding decisions. Identify the person now handling the booking. An unmarked message chain can leave the next colleague unsure which instruction is current."
+    ],
+    [
+      "What if our customer changes the receiving garage after collection is arranged?",
+      "Contact the operator with the authorised change and request confirmation of the revised route, timing and quote where affected. Update the brief and receiving contact after the new arrangement is agreed."
+    ]
+  ]
+}
