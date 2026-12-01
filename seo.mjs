@@ -1,4 +1,5 @@
 import { coverageSections, coveragePage } from './coverage.mjs';
+import { serviceSearchContent } from './service-search-content.mjs';
 // Search metadata and original editorial content. Business facts come from business.json.
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const section = (title, paragraphs) => `<h2>${escapeHtml(title)}</h2>${paragraphs.map(p => `<p>${p}</p>`).join('')}`;
@@ -18,6 +19,13 @@ export function enrichPages(pages, business, services) {
       page[3] = page[3].replace(`<h1>${service[1]}</h1>`, `<h1>${service[1]} in Dubai</h1>`);
       page[3] = page[3].replace('<h2>Respectful support, clear communication</h2>', `<h2>Plan your ${escapeHtml(service[1].toLowerCase())} pickup</h2>`);
       page[3] = page[3].replace('</section>', `${section('What affects the recovery quote?', ['Pickup and drop-off distance, vehicle condition and loading access affect the job. Mention locked wheels, restricted height or off-road access before requesting a price. <a href="/car-recovery-price-dubai/">See the recovery quote checklist</a> and confirm the scope directly with the team.'])}<p><a href="/blogs/dubai-breakdown-recovery-checklist/">Pickup preparation checklist</a> · <a href="/services/flatbed-towing/">Flatbed transport details</a> · <a href="/contact/">Contact the recovery team</a></p></section>`);
+      const searchContent = serviceSearchContent[slug];
+      if (searchContent) {
+        page[1] = searchContent.title;
+        page[2] = searchContent.description;
+        const guidance = `<section class="service-search-details"><h2>${escapeHtml(searchContent.heading)}</h2>${searchContent.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}<h2>Questions before booking</h2>${searchContent.faq.map(([q,a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join('')}<p>${searchContent.guides.map(([href,label]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join(' · ')}</p></section>`;
+        page[3] = page[3].replace('</section>', guidance + '</section>');
+      }
     }
     if (path === '/') page[3] += coverageSections(business);
     if (path === '/contact/') {
@@ -56,6 +64,7 @@ export function seoHead(path, title, description, business, services, articleDat
   }
   const service = services.find(s => path === `/services/${s[0]}/`);
   if (service) nodes.push({'@type':'Service','@id':url+'#service',name:service[1]+' in Dubai',serviceType:service[1],url,description,provider:{'@id':orgId},areaServed:{'@type':'City',name:'Dubai'}});
+  if (service && serviceSearchContent[service[0]]) nodes[2].dateModified = serviceSearchContent[service[0]].updatedAt;
   if (articleData) Object.assign(nodes[2], {
     inLanguage: 'en', author: {'@id': orgId},
     dateModified: articleData.updatedAt || '2026-11-30',
