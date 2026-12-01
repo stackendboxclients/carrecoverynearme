@@ -78,7 +78,7 @@ export const serviceSearchContent = {
       ['Can a broken-down car go to the garage I choose?', 'Provide the garage address, receiving contact and opening hours. Ask the team to confirm the journey and unloading arrangements. If nobody can receive the car at the expected delivery time, agree on a workable handover before dispatch.'],
       ['How is breakdown recovery different from an urgent towing request?', 'Breakdown recovery describes why the vehicle needs moving and the collection requirements. An urgent towing enquiry also needs a current dispatch and arrival assessment. Tell the team when the vehicle must be collected and ask for an estimate for your exact location.']
     ],
-    guides: [['/blogs/dubai-breakdown-recovery-checklist/','Breakdown recovery pickup checklist'],['/blogs/non-rolling-car-recovery-dubai/','Preparing a non-rolling car collection'],['/blogs/scheduled-garage-car-transport-dubai/','Arranging a garage handover']]
+    guides: [['/blogs/dubai-breakdown-recovery-checklist/','Breakdown recovery pickup checklist'],['/blogs/non-rolling-car-recovery-dubai/','Preparing a non-rolling car collection'],['/blogs/scheduled-garage-car-transport-dubai/','Arranging a garage handover'],['/blogs/car-recovery-dubai-after-water-exposure/','Transport planning after water exposure']]
   },
   'accident-recovery': {
     updatedAt: '2026-12-02',

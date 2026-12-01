@@ -1,5 +1,10 @@
 // Curated next reading for the current Dubai recovery guides.
 const relatedGuideSlugs = {
+  'car-recovery-dubai-after-water-exposure': [
+    'non-rolling-car-recovery-dubai',
+    'electric-hybrid-car-transport-dubai',
+    'dubai-car-recovery-insurance-garage'
+  ],
   'accident-car-recovery-dubai-handover': [
     'dubai-car-recovery-insurance-garage',
     'non-rolling-car-recovery-dubai',
