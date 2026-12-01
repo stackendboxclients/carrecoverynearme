@@ -18,7 +18,8 @@
       "heading": "Use the manufacturer guidance for transport decisions",
       "paragraphs": [
         "Ask the operator to assess the vehicle handbook or manufacturer instructions relevant to movement and loading. Procedures for one model should not be assumed to apply to another. Tell the team whether any required setting can be accessed in the car's present condition.",
-        "Do not attempt to bypass a locked system or improvise a towing method. If the vehicle cannot be prepared in the usual way, explain the limitation. The operator needs to determine an appropriate approach with suitable equipment, rather than relying on a generic description of flatbed recovery."
+        "Do not attempt to bypass a locked system or improvise a towing method. If the vehicle cannot be prepared in the usual way, explain the limitation. The operator needs to determine an appropriate approach with suitable equipment, rather than relying on a generic description of flatbed recovery.",
+        "Tesla's Model 3 transporter instructions, listed below, distinguish the vehicle's transport requirements from the limited movement permitted during loading. That distinction matters when discussing a car that still powers on or can enter a transport setting. The reference applies to the Model 3 guidance shown, not to every electric or hybrid vehicle. Share the instructions matching your own model and ask the operator to assess its present condition."
       ]
     },
     {
@@ -70,5 +71,11 @@
       "No. It covers booking preparation and transport questions, not electrical diagnosis or repairs."
     ]
   ],
-  "updatedAt": "2026-12-01"
+  "updatedAt": "2026-12-02",
+  "sources": [
+    [
+      "Tesla Model 3 owner manual: instructions for transporters",
+      "https://www.tesla.com/ownersmanual/model3/en_us/GUID-FA9E3DC9-805C-45BD-A64D-C4B3F491B8C0.html"
+    ]
+  ]
 }

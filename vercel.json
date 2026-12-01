@@ -66,6 +66,16 @@
       "permanent": true
     },
     {
+      "source": "/services/breakdown-recovery/",
+      "destination": "/services/emergency-recovery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/breakdown-recovery/:path*",
+      "destination": "/services/emergency-recovery/",
+      "permanent": true
+    },
+    {
       "source": "/services/vehicle-recovery/:path*",
       "destination": "/services/car-towing/",
       "permanent": true

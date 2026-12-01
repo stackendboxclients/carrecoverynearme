@@ -68,6 +68,8 @@ export function seoHead(path, title, description, business, services, articleDat
   if (articleData) Object.assign(nodes[2], {
     inLanguage: 'en', author: {'@id': orgId},
     dateModified: articleData.updatedAt || '2026-11-30',
+    about: articleData.services.map(slug => ({'@id': business.domain + `/services/${slug}/#service`})),
+    ...(articleData.sources?.length ? {citation: articleData.sources.map(([, sourceUrl]) => sourceUrl)} : {}),
     ...(articleData.image ? {image: business.domain + '/assets/blog/' + articleData.image + '.webp'} : {})
   });
   const graph = JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c');

@@ -172,7 +172,7 @@ export const serviceSearchContent = {
     faq: [
       ['What if I do not know the basement height limit?', 'Ask building security or the parking operator for the entrance and route restrictions, and share the information you can verify. Photos of posted limits and the approach may help describe the site. Do not guess that a standard recovery truck can enter.'],
       ['Can a car with locked steering be recovered from underground parking?', 'Explain the steering and wheel restrictions together with the bay position, ramp and turning space. Suitability depends on available equipment and the actual access route. The team needs to assess those details before confirming a basement collection.'],
-      ['Does basement recovery also include delivery to my workshop?', 'State the complete request, including the workshop address, receiving contact and opening hours. Moving the car out of restricted parking and transporting it onward are related tasks, but both need to be included in the agreed equipment plan and quote.']
+      ['Does basement pull-out include towing to my workshop?', 'State the complete request, including the workshop address, receiving contact and opening hours. Moving the car out of restricted parking and transporting it onward are related tasks, but both need to be included in the agreed equipment plan and quote.']
     ],
     guides: [['/blogs/basement-car-recovery-dubai-access-guide/','Basement access details before dispatch'],['/blogs/dubai-mall-car-park-recovery/','Shopping-centre parking collection'],['/blogs/non-rolling-car-recovery-dubai/','Non-rolling vehicle restrictions']]
   }

@@ -11,7 +11,7 @@
       "heading": "Establish that the vehicle can be released for recovery",
       "paragraphs": [
         "Follow the authorities' instructions and any applicable reporting process before arranging movement. If the car remains under official control or another party must authorise release, tell the dispatcher. A recovery booking should not assume that the vehicle is ready simply because someone has called for a truck.",
-        "For current emergency and accident guidance, consult the official UAE government information. If there is an immediate danger or injury, prioritise the relevant emergency response. The recovery team needs a situation that is suitable for vehicle collection, not a request to bypass the required clearance."
+        "For reporting and immediate incident guidance, use official Dubai authorities' information rather than this transport checklist. Prioritise the relevant response if there is immediate danger or injury. Tell the recovery team about any pending instructions before a collection time is agreed."
       ]
     },
     {
@@ -39,7 +39,8 @@
       "heading": "Keep a practical collection and delivery record",
       "paragraphs": [
         "When safe, record the vehicle's visible condition and identify any existing loose or fragile parts to the operator. Agree on the keys handover and the details that should reach the workshop. A transport record helps everyone understand what was collected and where it was delivered.",
-        "Ask for confirmation of arrival at the receiving address and retain the booking messages and receipt. This supports clear communication, but it is not a substitute for any official report or insurance document requested for the incident."
+        "Ask for confirmation of arrival at the receiving address and retain the booking messages and receipt. This supports clear communication, but it is not a substitute for any official report or insurance document requested for the incident.",
+        "Keep official incident information separate from the transport booking. Digital Dubai's published announcement explains the DubaiNow minor-accident reporting service developed with Dubai Police, while its current DubaiNow page identifies the government application. Consult the official service for the reporting process and share any resulting collection instructions with the dispatcher. A recovery booking message records your transport request and does not replace an official accident report."
       ]
     },
     {
@@ -70,5 +71,15 @@
       "Explain movement restrictions, visible leaks, loose panels and any condition that changes loading."
     ]
   ],
-  "updatedAt": "2026-12-01"
+  "updatedAt": "2026-12-02",
+  "sources": [
+    [
+      "Digital Dubai: DubaiNow minor-accident reporting announcement, September 2022",
+      "https://www.digitaldubai.ae/newsroom/news/digital-dubai-launches-new-service-to-report-accidents-on-its-dubainow-app"
+    ],
+    [
+      "Digital Dubai: official DubaiNow application information",
+      "https://www.digitaldubai.ae/en/apps-services/dubai-now"
+    ]
+  ]
 }

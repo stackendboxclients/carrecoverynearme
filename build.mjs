@@ -301,7 +301,7 @@ const pages = [
 enrichPages(pages, business, services);
 const articles = await loadArticles();
 pages.push(['/blogs/', 'Dubai Car Recovery Blogs & Towing Guides', 'English guides to Dubai towing and recovery. Plan flatbed, basement, luxury car, motorcycle and desert recovery pickups.', blogIndex(articles)]);
-pages.push(...articles.map(a => [`/blogs/${a.slug}/`, a.title, a.description, articlePage(a, business, services)]));
+pages.push(...articles.map(a => [`/blogs/${a.slug}/`, a.title, a.description, articlePage(a, business, services, articles)]));
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });

@@ -25,7 +25,8 @@
       "heading": "Discuss the transport method for the specific car",
       "paragraphs": [
         "Flatbed transport is one service to discuss when a vehicle needs to be carried, but the actual loading and securing plan still requires assessment. Explain modifications, clearance and any component that affects movement. Avoid treating the equipment name as a complete answer.",
-        "Ask the operator to explain how the proposed method fits the manufacturer's guidance and current condition. A transparent discussion is more useful than a blanket promise that every automatic or all-wheel-drive car will be handled identically."
+        "Ask the operator to explain how the proposed method fits the manufacturer's guidance and current condition. A transparent discussion is more useful than a blanket promise that every automatic or all-wheel-drive car will be handled identically.",
+        "A manufacturer reference should match the vehicle it describes. Ford's published 2020 Explorer owner manual, linked below, includes separate towing and vehicle-transport guidance for the configurations it covers. It is a model-year example, not a procedure for every automatic or all-wheel-drive car in Dubai. Check the handbook supplied for your model, year and market, and let the operator know if the car's present condition prevents the normal preparation."
       ]
     },
     {
@@ -70,5 +71,11 @@
       "Yes. Extraction access and loading space are part of the same recovery plan."
     ]
   ],
-  "updatedAt": "2026-12-01"
+  "updatedAt": "2026-12-02",
+  "sources": [
+    [
+      "Ford 2020 Explorer owner manual: model-year towing and transport reference",
+      "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2020-Ford-Explorer-Gas-Hev-Owners-Manual-version-3_om_EN-US_03_2020.pdf"
+    ]
+  ]
 }
