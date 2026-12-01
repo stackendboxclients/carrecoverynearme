@@ -150,6 +150,7 @@ const booking = (heading) => `<section class="recovery-contact" id="request-reco
   <div class="pickup-intro">
     <p class="eyebrow">${enquiryIcon('pin')} Dubai vehicle recovery</p>
     <${heading} id="pickup-heading">Request a vehicle pickup</${heading}>
+    <p>Vehicle pickups are available within Dubai. Any onward destination is agreed from your Dubai pickup.</p>
 
   </div>
   <div class="pickup-form-stage">
@@ -165,7 +166,7 @@ const booking = (heading) => `<section class="recovery-contact" id="request-reco
       <label><span>${enquiryIcon('person')} Your name <span aria-hidden="true">*</span></span><input name="name" autocomplete="name" maxlength="100" placeholder="Full name" required></label>
       <label><span>${enquiryIcon('phone')} Phone number <span aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" minlength="7" placeholder="Include country code" required></label>
       <label class="pickup-wide"><span>${enquiryIcon('truck')} Recovery service <span aria-hidden="true">*</span></span><select name="service" required><option value="">Choose a service</option>${services.map(([slug, title]) => `<option value="${slug}">${title}</option>`).join('')}</select></label>
-      <label class="pickup-wide"><span>${enquiryIcon('pin')} Pickup location (optional)</span><input name="pickup" maxlength="300" placeholder="Area, landmark, or map link"></label>
+      <label class="pickup-wide"><span>${enquiryIcon('pin')} Dubai pickup location (optional)</span><input name="pickup" maxlength="300" placeholder="Dubai area, landmark, or map link"></label>
     </div>
     <details class="pickup-extra">
       <summary>${enquiryIcon('sliders')}<span>Vehicle, destination, and timing <small>Optional</small></span><span class="pickup-expand">${enquiryIcon('plus')}</span></summary>
