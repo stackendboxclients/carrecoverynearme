@@ -78,7 +78,7 @@ export function RecoveryHero({ bookingHref, callHref, whatsappHref }: { bookingH
           <div className="hero-ad-intro">
           <p className="eyebrow"><span className="hero-icon"><MapPin size={15} /></span> <span>Vehicle pickup in Dubai, with delivery anywhere within Dubai or across the UAE.</span></p>
           <h1 id="recovery-title"><span><b className="hero-chrome">Car towing &amp;</b></span><em><strong>Car recovery in Dubai 24/7</strong></em></h1>
-          <p className="hero-arrival"><span>Within Dubai arrival time 15 minutes</span></p>
+          <p className="hero-arrival"><span>Dubai arrival target: 15 minutes</span></p>
           </div>
           <figure className="hero-ad-visual">
             <div className="hero-drive"><img className="hero-ad-truck" src="/assets/hero-bugatti-recovery-1280.webp" srcSet="/assets/hero-bugatti-recovery-640.webp 640w, /assets/hero-bugatti-recovery-960.webp 960w, /assets/hero-bugatti-recovery-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 55vw" width="1536" height="1024" alt="Unbranded black and red luxury sports car secured on a charcoal flatbed recovery truck with orange trim" fetchPriority="high" decoding="async" /><svg className="hero-wheel-overlay" viewBox="0 0 1280 853" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
