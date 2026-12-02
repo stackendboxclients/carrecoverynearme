@@ -308,7 +308,8 @@ body.has-site-video #closing-recovery .closing-recovery-heading p { font-size: c
   .recovery-care-lines { opacity: .95; }
 }
 
-body.has-recovery-wallpaper { --recovery-wallpaper: url('/assets/recovery-sharp-metal.webp'); }
+body.has-recovery-wallpaper { --recovery-wallpaper: url('/assets/recovery-sharp-metal-1024-delivery-v1.webp'); }
+@media(max-width:600px) { body.has-recovery-wallpaper { --recovery-wallpaper: url('/assets/recovery-sharp-metal-768-delivery-v1.webp'); } }
 @media(max-width:600px) {
   .recovery-care-diagram { min-height: 340px; }
   .recovery-care-note strong { font-size: .8rem; line-height: 1.2; }

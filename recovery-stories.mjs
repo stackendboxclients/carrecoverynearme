@@ -19,7 +19,7 @@ const serviceCare = {
 export function recoveryStories(services, descriptions, icon, details, arrival, contact) {
   return `<section class="recovery-stories" id="recovery-stories" aria-labelledby="stories-heading">
     <div class="stories-background" aria-hidden="true"></div>
-    <header class="stories-header"><p>Dubai pickup. Your next destination.</p><h2 id="stories-heading">Recovery, wherever your journey leads.</h2><p>Explore recovery services, careful loading and vehicle transport across Dubai and the UAE.</p></header>
+    <header class="stories-header"><p>Dubai pickup. Your next destination.</p><h2 id="stories-heading">Recovery, wherever your journey leads.</h2><p>Explore recovery services, careful loading, Dubai pickups and onward transport to an agreed UAE destination.</p></header>
     <div class="stories-stage">
       <div class="stories-rail" role="group" tabindex="0" aria-label="Recovery service images. Swipe to browse, tap to expand. Press Space to pause automatic movement.">
         ${services.map(([slug, title], index) => {
