@@ -123,7 +123,7 @@ const recoveryQuestions = [
   ['Can I arrange Luxury & Sports car recovery/towing for a low-clearance vehicle?', 'Flatbed transport is available to request for sports and luxury cars. Mention low bumpers, steep ramps, or tight parking so the team can assess how to load the vehicle.'],
   ['What if my car is stuck in sand or off-road?', 'Share a map pin, the nearest road or track, and a photo of the terrain if you can take one safely. This helps the team assess access and what recovery equipment may be needed.'],
   ['Can I arrange towing after an accident?', 'Once the scene is safe and the vehicle can be moved, tell the team where it is, which parts are damaged, and whether the wheels and steering still move. Share the body shop or other drop-off address if you have it.'],
-  ['Can I choose the drop-off point or schedule a pickup?', 'Use the pickup form’s optional details to add a garage, testing centre, or other destination. Choose scheduled pickup to include your preferred date and time, then confirm the arrangements with the recovery team.'],
+  ['Can I choose the drop-off point or schedule a pickup?', 'Use the pickup form’s optional details to add a garage, home or another agreed receiving address. Choose scheduled pickup to include your preferred date and time, then confirm the arrangements with the recovery team.'],
   ['How do I provide my pickup location?', 'Enter an address, map link, nearby landmark, road exit, or parking level in the optional pickup field. If the address is hard to find, add the entrance or other access details.'],
 ];
 
@@ -182,7 +182,7 @@ const booking = (heading) => `<section class="recovery-contact" id="request-reco
       <button class="button pickup-submit"${whatsappHref ? ' data-whatsapp' : ''} type="submit" disabled>${enquiryIcon(business.whatsapp ? 'whatsapp' : 'copy')}<span>${business.whatsapp ? 'Continue on WhatsApp' : 'Copy enquiry'}</span>${enquiryIcon('arrow')}</button>
       <noscript><p>Enable JavaScript to prepare your enquiry.</p></noscript>
       <div class="pickup-send-note">
-        <p>${business.whatsapp ? 'Review the message in WhatsApp and tap Send.' : 'Copy your pickup details to share later.'}</p>
+        <p>${business.whatsapp ? 'Review the message in WhatsApp and tap Send, then confirm the pickup plan and quote with the team.' : 'Copy your pickup details to share later.'}</p>
         <a class="pickup-privacy" href="/privacy/">Privacy information</a>
       </div>
       <p id="pickup-send-status" role="status"></p>
@@ -252,7 +252,7 @@ const serviceShowcase = `<section class="recovery-showcase" id="services" aria-l
     <div class="showcase-intro">
       <h2 id="showcase-heading">${enquiryIcon('pin')} <span>Dubai Car Recovery <b>/ Our Services</b></span></h2>
     </div>
-    <div class="showcase-grid" tabindex="0" aria-label="${showcaseServices.length} recovery services. Swipe left or right, or use the arrow keys.">${showcaseCards.join('')}</div><div class="showcase-controls" aria-label="Service carousel controls"><button type="button" data-service-prev aria-label="Previous service">${enquiryIcon('arrow')}</button><button type="button" data-service-next aria-label="Next service">${enquiryIcon('arrow')}</button></div>
+    <div class="showcase-grid" role="group" tabindex="0" aria-label="${showcaseServices.length} recovery services. Swipe left or right, or use the arrow keys.">${showcaseCards.join('')}</div><div class="showcase-controls" role="group" aria-label="Service carousel controls"><button type="button" data-service-prev aria-label="Previous service">${enquiryIcon('arrow')}</button><button type="button" data-service-next aria-label="Next service">${enquiryIcon('arrow')}</button></div>
 
   </div>
 </section>`;
@@ -289,7 +289,7 @@ ${faq}
 const pages = [
   ['/', name, 'Car towing, breakdown recovery, and roadside assistance in Dubai.', home],
   ['/services/', 'Car Recovery Services in Dubai', 'Compare car recovery services in Dubai, including towing, flatbed, basement, desert and motorcycle transport. Confirm pickup access, availability and a quote.', `<section class="section wrap"><h1>Car Recovery Services in Dubai</h1><p>Choose the service that fits your vehicle, its condition and the access at your Dubai pickup location. Compare the options below, then share your map pin, vehicle details and destination so the team can confirm suitable equipment, availability and a quote.</p><div class="service-grid">${cards}</div></section>`],
-  ...services.map(([slug, title, description], index) => [`/services/${slug}/`, title, description, `<section class="section wrap narrow service-detail-page"><a class="back-link" href="/services/">← All services</a><h1>${title}</h1><p>${description}</p>${servicePhoto(slug,title,true)}<h2>Careful recovery, planned around your vehicle</h2><p>${serviceDetails[slug]}</p><h2>Respectful support, clear communication</h2><p>Tell us what matters for your vehicle. We plan suitable loading access, discuss the transport method, and confirm the destination before dispatch. Ask for wheel restraints, clearance checks and a careful handover appropriate to your car.</p><h2>Pickup and arrival</h2><p>${arrivalNote}</p><h2>What to share with the team</h2><p>${serviceAdvice[allServices.findIndex(s => s[0] === slug)]}</p><div class="service-contact-actions" aria-label="Contact the recovery team">${directContact}</div></section>`]),
+  ...services.map(([slug, title, description], index) => [`/services/${slug}/`, title, description, `<section class="section wrap narrow service-detail-page"><a class="back-link" href="/services/">← All services</a><h1>${title}</h1><p>${description}</p>${servicePhoto(slug,title,true)}<h2>Careful recovery, planned around your vehicle</h2><p>${serviceDetails[slug]}</p><h2>Respectful support, clear communication</h2><p>Tell us what matters for your vehicle. We plan suitable loading access, discuss the transport method, and confirm the destination before dispatch. Ask for wheel restraints, clearance checks and a careful handover appropriate to your car.</p><h2>Pickup and arrival</h2><p>${arrivalNote}</p><h2>What to share with the team</h2><p>${serviceAdvice[allServices.findIndex(s => s[0] === slug)]}</p><div class="service-contact-actions" role="group" aria-label="Contact the recovery team">${directContact}</div></section>`]),
   ['/book/', 'Request recovery', 'Share pickup and vehicle details with the recovery team.', booking('h1')],
   ['/about/', 'About', 'How Dubai Car Recovery Near Me handles vehicle recovery enquiries.', `<section class="section wrap narrow"><h1>About Dubai Car Recovery Near Me</h1><p>Tell us what happened, where your vehicle is, and where it needs to go. The recovery team uses those details to confirm what help is available and what it will cost.</p><a class="button" href="/services/">Explore services ↗</a></section>`],
   ['/contact/', 'Contact', 'Contact Dubai Car Recovery Near Me.', `<section class="section wrap narrow"><h1>Contact</h1>${contactReady ? `<div class="actions">${phone}${whatsapp}</div>` : '<p>Business contact details will be added before launch.</p>'}</section>`],
@@ -305,6 +305,12 @@ pages.push(...articles.map(a => [`/blogs/${a.slug}/`, a.title, a.description, ar
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
+// IndexNow ownership verification is supplied through the deployment environment.
+// Keep its value out of source control and command output.
+if (process.env.INDEXNOW_KEY) {
+  if (!/^[a-f0-9]{32}$/i.test(process.env.INDEXNOW_KEY)) throw new Error('INDEXNOW_KEY must contain 32 hexadecimal characters');
+  await writeFile(`dist/${process.env.INDEXNOW_KEY}.txt`, process.env.INDEXNOW_KEY, 'utf8');
+}
 await mkdir('dist/assets');
 
 

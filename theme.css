@@ -466,3 +466,15 @@ body > header :is(.desktop-nav,.mobile-menu nav){background:transparent!importan
 .showcase-grid[data-deck] .showcase-card{transform:translate3d(calc(-50% + var(--deck-x) + var(--drag-x,0px)),0,0);transition:transform 300ms ease-out,opacity 300ms ease-out;will-change:auto}.showcase-grid[data-dragging=true] .showcase-card{transition:none}.showcase-grid[data-deck]{cursor:grab;user-select:none}.showcase-grid[data-dragging=true]{cursor:grabbing}.showcase-photo{-webkit-user-drag:none}.showcase-grid[data-deck] .showcase-detail{z-index:4}
 
 body.has-site-video #services .showcase-grid[data-dragging=true] .showcase-card{transition:none}@media(prefers-reduced-motion:reduce){body.has-site-video #services .showcase-grid .showcase-card{transition:none}}
+
+/* Keep the selected service and pickup details close to the enquiry actions. */
+.service-enquiry{margin:22px 0 28px;padding:18px 0;border-block:1px solid #d4d8dc}
+.service-enquiry h2{font-size:clamp(1.2rem,2.5vw,1.55rem)}
+.service-enquiry-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.service-enquiry-actions .button{max-width:100%;overflow-wrap:anywhere}
+.service-enquiry .service-enquiry-note{font-size:.9rem;line-height:1.6}
+.service-choice{margin:24px 0 32px;max-width:850px}
+.service-choice li{margin-block:12px;line-height:1.7}
+.business-facts{display:grid;grid-template-columns:minmax(100px,.35fr) minmax(0,1fr);gap:10px 20px}
+.business-facts dt{font-weight:700}.business-facts dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:550px){.service-enquiry-actions{display:grid;grid-template-columns:minmax(0,1fr)}.service-enquiry-actions .button{text-align:center}.business-facts{grid-template-columns:minmax(0,1fr);gap:4px}.business-facts dd{margin-bottom:12px}}

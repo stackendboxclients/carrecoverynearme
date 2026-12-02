@@ -2,7 +2,11 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const source=await readFile('site.js','utf8');
-const code=source.slice(source.indexOf("const form = document.querySelector('#booking');"),source.indexOf('// Only the active service'));
+const start=source.indexOf("const form = document.querySelector('#booking');");
+const end=source.indexOf('// Timed service slider');
+assert.ok(start>=0,'Booking code start marker must exist');
+assert.ok(end>start,'Booking code end marker must follow its start');
+const code=source.slice(start,end);
 function setup(values={},valid=true) {
  const events={};let opened;
  const service={options:[{value:'flatbed-towing'}],selectedOptions:[{textContent:'Flatbed car towing & recovery'}]};

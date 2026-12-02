@@ -21,7 +21,7 @@ export function recoveryStories(services, descriptions, icon, details, arrival, 
     <div class="stories-background" aria-hidden="true"></div>
     <header class="stories-header"><p>Dubai pickup. Your next destination.</p><h2 id="stories-heading">Recovery, wherever your journey leads.</h2><p>Explore recovery services, careful loading and vehicle transport across Dubai and the UAE.</p></header>
     <div class="stories-stage">
-      <div class="stories-rail" tabindex="0" aria-label="Recovery service images. Swipe to browse, tap to expand. Press Space to pause automatic movement.">
+      <div class="stories-rail" role="group" tabindex="0" aria-label="Recovery service images. Swipe to browse, tap to expand. Press Space to pause automatic movement.">
         ${services.map(([slug, title], index) => {
           const [handling, transport] = serviceCare[slug];
           return `<button type="button" class="story-card" data-story="${slug}" data-index="${index}" data-detail="${escape(details[slug])}" aria-label="Explore ${escape(title)}" aria-haspopup="dialog">
@@ -35,7 +35,7 @@ export function recoveryStories(services, descriptions, icon, details, arrival, 
     </div>
 
     <dialog class="story-dialog" aria-labelledby="story-dialog-title" aria-describedby="story-dialog-description">
-      <div class="story-dialog-content"><img class="story-dialog-image" alt=""><button class="story-dialog-close" type="button" aria-label="Close recovery image">×</button><div class="story-dialog-copy"><p>Careful recovery, planned around your vehicle</p><h3 id="story-dialog-title"></h3><p id="story-dialog-description"></p><p class="story-dialog-arrival">${escape(arrival)}</p><div class="story-dialog-highlights"></div><div class="service-contact-actions">${contact}</div><p class="story-dialog-hint">Tap again to close. Automatically closes after 5 seconds.</p></div></div>
+      <div class="story-dialog-content"><img class="story-dialog-image" src="/assets/recovery-scenes/car-towing-640.webp" alt="Illustration of car towing in Dubai" loading="lazy" decoding="async"><button class="story-dialog-close" type="button" aria-label="Close recovery image">×</button><div class="story-dialog-copy"><p>Careful recovery, planned around your vehicle</p><h3 id="story-dialog-title">Car towing in Dubai</h3><p id="story-dialog-description"></p><p class="story-dialog-arrival">${escape(arrival)}</p><div class="story-dialog-highlights"></div><div class="service-contact-actions">${contact}</div><p class="story-dialog-hint">Tap again to close. Automatically closes after 5 seconds.</p></div></div>
     </dialog>
   </section>`;
 }

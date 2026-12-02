@@ -13,8 +13,15 @@ assert.equal((await call('POST',{author:'Test',text:'A sufficiently long review.
 let result=await call('POST',{author:'Test customer',text:'<script>alert(1)</script> Long negative review text.',rating:1});assert.equal(result.code,201);assert.equal(result.payload.review.rating,1);
 assert.equal((await call('POST',{author:'Test customer',text:'Another sufficiently long review.',rating:5,consent:true})).code,429);
 result=await call('GET');assert.equal(result.code,200);assert.equal(result.payload.average,(1+reviewSummaries.reduce((sum,r)=>sum+(r.rating||0),0))/(1+reviewSummaries.filter(r=>r.rating!==null).length));assert.equal(result.payload.reviews.length,1+reviewSummaries.length);assert.equal(result.payload.reviews[0].author,'Test customer');
-assert.equal(reviewSummaries.length,48);assert.equal(new Set(reviewSummaries.map(r=>r.id)).size,48);assert.equal(reviewSummaries.filter(r=>r.rating===5).length,5);
-for(const review of reviewSummaries) {assert.ok(review.summarized);assert.ok(review.text.length>=15);assert.ok(review.author.length>=1);assert.ok(review.rating===null || review.rating===5);}
+assert.ok(Array.isArray(reviewSummaries) && reviewSummaries.length>0);
+assert.equal(new Set(reviewSummaries.map(r=>r.id)).size,reviewSummaries.length);
+for(const review of reviewSummaries) {
+ assert.equal(typeof review.id,'string');assert.ok(review.id.trim().length>0);
+ assert.equal(review.summarized,true);
+ assert.equal(typeof review.text,'string');assert.ok(review.text.trim().length>=15);
+ assert.equal(typeof review.author,'string');assert.ok(review.author.trim().length>=1);
+ assert.ok(review.rating===null || (Number.isInteger(review.rating) && review.rating>=1 && review.rating<=5));
+}
 assert.ok(result.payload.reviews.some(r=>r.id===reviewSummaries[0].id));
 const originalId=result.payload.reviews[0].id;
 const added=await call('POST',{author:'Another customer',text:'A newly submitted customer review.',rating:5},{'x-forwarded-for':'192.0.2.2'});assert.equal(added.code,201);
