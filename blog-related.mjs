@@ -53,7 +53,7 @@ const relatedGuideSlugs = {
   'car-recovery-dubai-price-quote-guide': [
     'non-rolling-car-recovery-dubai',
     'enclosed-box-car-transport-dubai',
-    'dubai-to-other-emirates-car-transport'
+    'protect-car-during-towing-dubai'
   ],
   'car-recovery-dubai-without-owner-present': [
     'protect-car-during-towing-dubai',
@@ -109,11 +109,6 @@ const relatedGuideSlugs = {
     'basement-car-recovery-dubai-access-guide',
     'non-rolling-car-recovery-dubai',
     'car-recovery-dubai-without-owner-present'
-  ],
-  'dubai-to-other-emirates-car-transport': [
-    'car-recovery-dubai-price-quote-guide',
-    'enclosed-box-car-transport-dubai',
-    'protect-car-during-towing-dubai'
   ],
   'dubai-workshop-recovery-dispatch-checklist': [
     'scheduled-garage-car-transport-dubai',

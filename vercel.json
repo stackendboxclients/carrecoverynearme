@@ -51,6 +51,11 @@
   ],
   "redirects": [
     {
+      "source": "/blogs/dubai-to-other-emirates-car-transport/",
+      "destination": "/areas/",
+      "permanent": true
+    },
+    {
       "source": "/services/vehicle-recovery/",
       "destination": "/services/car-towing/",
       "permanent": true

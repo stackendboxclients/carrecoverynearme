@@ -46,7 +46,7 @@ export const serviceSearchContent = {
       ['Can a non-running or damaged motorbike be collected?', 'Describe its condition, damage and movement restrictions before requesting dispatch. The recovery team must assess whether suitable equipment and access are available. Do not assume that equipment intended for a freely rolling bike will suit a motorcycle with locked or damaged wheels.'],
       ['Can I book a motorcycle transfer from Dubai to another emirate?', 'Discuss the Dubai collection point and the complete UAE destination with the team. Confirm the transport arrangement, receiving contact, loading and unloading access, and the full journey quote. Ask for separate pickup and delivery estimates.']
     ],
-    guides: [['/book/?service=motorcycle-towing','Prepare a motorcycle pickup request'],['/blogs/dubai-to-other-emirates-car-transport/','Planning transport from Dubai to another emirate']]
+    guides: [['/book/?service=motorcycle-towing','Prepare a motorcycle pickup request']]
   },
   'flatbed-towing': {
     updatedAt: '2026-12-02',
