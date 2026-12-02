@@ -76,7 +76,7 @@ export function seoHead(path, title, description, business, services, articleDat
   const url = business.domain + path;
   const orgId = business.domain + '/#organization';
   const nodes = [
-    {'@type':'Organization','@id':orgId,name:business.name,url:business.domain+'/',telephone:business.phone,email:business.email,logo:business.domain+'/assets/dcr-brand-480.webp',areaServed:{'@type':'City',name:'Dubai'}},
+    {'@type':'Organization','@id':orgId,name:business.name,url:business.domain+'/',telephone:business.phone,email:business.email,logo:business.domain+'/assets/dcr-brand-480.webp',areaServed:{'@type':'City',name:'Dubai',sameAs:'https://en.wikipedia.org/wiki/Dubai'}},
     {'@type':'WebSite','@id':business.domain+'/#website',url:business.domain+'/',name:business.name,publisher:{'@id':orgId},inLanguage:'en'},
     {'@type':path.startsWith('/blogs/') && path !== '/blogs/' ? 'Article' : 'WebPage','@id':url+'#page',url,name:title,headline:title,description,inLanguage:'en',isPartOf:{'@id':business.domain+'/#website'},publisher:{'@id':orgId}},
   ];
