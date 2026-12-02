@@ -10,7 +10,7 @@
     {
       "heading": "The complete route is the starting point",
       "paragraphs": [
-        "Send a map pin for collection and the exact destination. A district-to-district description can hide the length of the actual approach, internal roads or restricted entrances. Tell the team if the destination is a workshop, a private address or a vehicle testing location.",
+        "Send a map pin for collection and the exact destination. A district-to-district description can hide the length of the actual approach, internal roads or restricted entrances. Tell the team whether the destination is a garage, a home or another agreed receiving address.",
         "If you have not decided where the car should go, explain that before asking for a fixed transport price. A quote for one garage may change when the destination changes. Choosing a receiving location early makes the discussion more useful and reduces assumptions on both sides."
       ]
     },
@@ -18,7 +18,7 @@
       "heading": "Vehicle condition changes the loading job",
       "paragraphs": [
         "A car that can roll and steer at an open forecourt is different from one with locked wheels inside a tight parking bay. Mention the transmission state, damaged steering, low clearance and any restriction that prevents ordinary movement. The equipment has to match the condition.",
-        "Specialist transport for a sports car, motorcycle or commercial vehicle also needs appropriate information. The cost discussion should follow an equipment assessment, rather than treating every vehicle as the same load. Photographs may help explain unusual access or visible damage, provided they can be taken safely."
+        "Transport for a sports car, motorcycle or modified car also needs appropriate information. The cost discussion should follow an equipment assessment, rather than treating every vehicle as the same load. Photographs may help explain unusual access or visible damage, provided they can be taken safely."
       ]
     },
     {
@@ -32,7 +32,8 @@
       "heading": "Ask for inclusions and conditions in plain language",
       "paragraphs": [
         "Ask what the quoted amount covers: collection, loading, the agreed journey and unloading at the specified point. If access proves different from the details supplied, ask how any additional work will be discussed. There should be an opportunity to understand a change before authorising it.",
-        "Keep the vehicle description and quote in the same conversation. A screenshot of an isolated price does not show what the operator was told. The more accurately you describe the job, the easier it is to compare offers without relying on a vague promise of the cheapest recovery in Dubai."
+        "Keep the vehicle description and quote in the same conversation. A screenshot of an isolated price does not show what the operator was told. The more accurately you describe the job, the easier it is to compare offers without relying on a vague promise of the cheapest recovery in Dubai.",
+        "Clarify whether a figure is the price for the complete job or a rate used to calculate part of it. If a per-kilometre amount is mentioned, ask which distance it measures, whether a minimum amount applies and whether access work or waiting is separate. Request the resulting total for your actual pickup and destination, then confirm the agreed amount and any conditions before booking."
       ]
     },
     {
@@ -70,5 +71,5 @@
       "No universal tariff is stated here. The team needs the pickup, destination and vehicle details to quote."
     ]
   ],
-  "updatedAt": "2026-12-01"
+  "updatedAt": "2026-12-02"
 }
