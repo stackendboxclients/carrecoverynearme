@@ -80,6 +80,13 @@ export function seoHead(path, title, description, business, services, articleDat
     {'@type':'WebSite','@id':business.domain+'/#website',url:business.domain+'/',name:business.name,publisher:{'@id':orgId},inLanguage:'en'},
     {'@type':path.startsWith('/blogs/') && path !== '/blogs/' ? 'Article' : 'WebPage','@id':url+'#page',url,name:title,headline:title,description,inLanguage:'en',isPartOf:{'@id':business.domain+'/#website'},publisher:{'@id':orgId}},
   ];
+  Object.assign(nodes[0], {
+    '@type': ['Organization', 'AutomotiveBusiness'],
+    description: 'Car towing, breakdown recovery, flatbed transport and roadside assistance enquiries for vehicle pickups in Dubai, United Arab Emirates.',
+    image: business.domain + '/assets/hero-orange-recovery-1280.webp',
+    openingHoursSpecification: {'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'00:00',closes:'23:59'},
+    hasOfferCatalog: {'@type':'OfferCatalog',name:'Car recovery services in Dubai',itemListElement:services.map(([slug,name]) => ({'@type':'Offer',itemOffered:{'@type':'Service',name:name+' in Dubai',url:business.domain+`/services/${slug}/`,areaServed:{'@type':'City',name:'Dubai'}}}))}
+  });
   nodes[0].contactPoint = [
     {'@type':'ContactPoint',contactType:'customer service',telephone:business.phone,email:business.email,url:business.domain+'/contact/',areaServed:{'@type':'City',name:'Dubai'}},
     {'@type':'ContactPoint',contactType:'WhatsApp enquiries',telephone:business.phone,url:'https://wa.me/'+business.whatsapp,areaServed:{'@type':'City',name:'Dubai'}}
@@ -101,6 +108,8 @@ export function seoHead(path, title, description, business, services, articleDat
   }
   if (service) nodes.push({'@type':'Service','@id':url+'#service',name:service[1]+' in Dubai',serviceType:service[1],url,description,provider:{'@id':orgId},areaServed:{'@type':'City',name:'Dubai'}});
   if (service) nodes[2].mainEntity = {'@id':url+'#service'};
+  const faqs = service ? serviceSearchContent[service[0]]?.faq : null;
+  if (faqs?.length) nodes.push({'@type':'FAQPage','@id':url+'#faq',url,inLanguage:'en',mainEntity:faqs.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   const modified = pageLastModified(path, articleData ? [articleData] : []);
   if (modified) nodes[2].dateModified = modified;
   if (articleData) Object.assign(nodes[2], {
