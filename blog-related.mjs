@@ -123,7 +123,12 @@ const relatedGuideSlugs = {
   'electric-hybrid-car-transport-dubai': [
     'automatic-awd-car-towing-dubai',
     'non-rolling-car-recovery-dubai',
-    'flatbed-luxury-vehicle-transport-dubai'
+    'electric-car-out-of-range-dubai-towing'
+  ],
+  'electric-car-out-of-range-dubai-towing': [
+    'electric-hybrid-car-transport-dubai',
+    'automatic-awd-car-towing-dubai',
+    'car-recovery-dubai-arrival-time-guide'
   ],
   'enclosed-box-car-transport-dubai': [
     'flatbed-luxury-vehicle-transport-dubai',

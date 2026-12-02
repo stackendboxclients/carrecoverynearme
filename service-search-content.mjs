@@ -4,10 +4,10 @@ export const serviceSearchContent = {
     updatedAt: '2026-12-02',
     title: 'Car Towing Dubai & Flatbed Pickup',
     description: 'Car towing in Dubai for breakdowns and planned vehicle moves. Call or WhatsApp +971 50 414 1048 to confirm a tow truck, pickup ETA and quote.',
-    heading: 'Arrange the right tow truck for your Dubai pickup',
+    heading: 'Arrange a car tow in Dubai with the right truck',
     paragraphs: [
-      'Car towing in Dubai starts with the vehicle location, its condition and the destination. A roadside breakdown, a workshop transfer and a car inside residential parking can need different loading arrangements. Send the vehicle map pin, make and model, and whether it can roll, steer and select neutral so the team can assess a suitable tow truck.',
-      'For a low-clearance car, automatic transmission, all-wheel drive or an electric vehicle, mention the vehicle-specific transport requirements before dispatch. Ask whether flatbed car towing is suitable for the job and confirm any manufacturer instructions. For a tower or basement, give the entrance, parking level and height restriction rather than only the surrounding district name.'
+      'Our car towing service in Dubai starts with the vehicle location, its condition and the destination. A roadside breakdown, a workshop transfer and a car inside residential parking can need different loading arrangements. Send the vehicle map pin, make and model, and whether it can roll, steer and select neutral so the team can assess a suitable tow truck.',
+      'Before booking a car tow service for a low-clearance car or a vehicle with an automatic transmission, all-wheel drive or an electric drivetrain, mention the vehicle-specific transport requirements before dispatch. Ask whether flatbed car towing is suitable for the job and confirm any manufacturer instructions. For a tower or basement, give the entrance, parking level and height restriction rather than only the surrounding district name.'
     ],
     faq: [
       ['How do I request car towing near me in Dubai?', 'Call or WhatsApp the recovery team with the car location, condition and drop-off address. Include road direction or the building entrance, and ask the team to confirm current availability, a suitable truck, the arrival estimate and the quote.'],
