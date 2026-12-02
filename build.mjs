@@ -381,6 +381,8 @@ for (const [name, extension] of [['design', 'css'], ['recovery-hero', 'css'], ['
     const result = await transform(contents.toString(), { loader: 'js', minify: true });
     contents = result.code;
   }
+  // Keep asset URLs and HTML fingerprints identical on Windows and Linux.
+  if (extension === 'js') contents = Buffer.from(Buffer.from(contents).toString('utf8').replace(/\r\n?/g, '\n'));
   const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);
   const url = `/assets/${name}.${version}.${extension}`;
   await writeFile('dist' + url, contents);
