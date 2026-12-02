@@ -184,6 +184,6 @@ export function pageLastModified(path, articles) {
   const article = articles.find(a => path === `/blogs/${a.slug}/`);
   if (article) return article.updatedAt || '2026-11-30';
   if (path === '/blogs/') return articles.map(a => a.updatedAt || '2026-11-30').sort().at(-1);
-  if (path === '/' || path === '/areas/') return '2026-12-02';
+  if (path === '/' || path === '/areas/' || path === '/services/') return '2026-12-02';
   return null;
 }
